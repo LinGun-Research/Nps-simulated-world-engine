@@ -1,0 +1,50 @@
+[
+  {
+    "file": "engine/engine.py",
+    "original_sha256": "9c868c2183d639f9c1628d55275b25bb03b0bb934663b0a0a67c6ad18322b43f",
+    "staged_sha256": "9c868c2183d639f9c1628d55275b25bb03b0bb934663b0a0a67c6ad18322b43f",
+    "change": "exact copy"
+  },
+  {
+    "file": "engine/test_engine.py",
+    "original_sha256": "2e22449767b3cd948dbd1c02e21c8d5170f0b17d281fe04c1c1065235f628ade",
+    "staged_sha256": "2e22449767b3cd948dbd1c02e21c8d5170f0b17d281fe04c1c1065235f628ade",
+    "change": "exact copy"
+  },
+  {
+    "file": "system/02_SANDBOX_IMPLEMENTATION/model.py",
+    "original_sha256": "eb3f490d74c6a86f171a6933bbbe7b99c7a8141f2a4f9c63b637f6f5aba3ffb2",
+    "staged_sha256": "eb3f490d74c6a86f171a6933bbbe7b99c7a8141f2a4f9c63b637f6f5aba3ffb2",
+    "change": "exact copy"
+  },
+  {
+    "file": "system/01_SYNTHETIC_DATA/SYNTHETIC_DATA.json",
+    "original_sha256": "b513c2a4628af2d4af4d4008fe33add39eb29d279e10ecac1d5f8d7781d999b8",
+    "staged_sha256": "b513c2a4628af2d4af4d4008fe33add39eb29d279e10ecac1d5f8d7781d999b8",
+    "change": "exact copy"
+  },
+  {
+    "file": "system/03_TEST_CASES/run_cases.py",
+    "original_sha256": "7f3e33e7c6121e20daacb81459794dae7fe4b50c25daa98f15c166addffd5e2e",
+    "staged_sha256": "0a47d4c336969887435eb9d462aca5625db51569d621a456c29d96bb92ddeb90",
+    "change": "portable root only"
+  },
+  {
+    "file": "calendrical/02_candidate/d_calendar_candidate_rev02.py",
+    "original_sha256": "a446cb59553d71aff5617b256ad053e3cb8594d9b1c1b5e8fb66ea88c0f9cb21",
+    "staged_sha256": "a446cb59553d71aff5617b256ad053e3cb8594d9b1c1b5e8fb66ea88c0f9cb21",
+    "change": "exact copy, publication rights pending owner review"
+  },
+  {
+    "file": "calendrical/04_tests/test_d_calendar_candidate_rev02.py",
+    "original_sha256": "1a76bc5b2240cb7a1e6b90f9939a54b0abf332f8b3f4c01fa270ff5c5d97fe5d",
+    "staged_sha256": "1a76bc5b2240cb7a1e6b90f9939a54b0abf332f8b3f4c01fa270ff5c5d97fe5d",
+    "change": "exact copy, publication rights pending owner review"
+  },
+  {
+    "file": "calendrical/03_reference/d_calendar_vectors.json",
+    "original_sha256": "bbab1974ea445bc5bf598ba8b87e41cf98c9d6c5c923d7fa411da52cf3158c74",
+    "staged_sha256": "bbab1974ea445bc5bf598ba8b87e41cf98c9d6c5c923d7fa411da52cf3158c74",
+    "change": "exact copy, publication rights pending owner review"
+  }
+]

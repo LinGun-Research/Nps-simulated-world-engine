@@ -1,0 +1,35 @@
+{
+  "stock": 10,
+  "rights": {
+    "A": [
+      "read:F01",
+      "publish:summary",
+      "execute:reserve"
+    ],
+    "B": [
+      "receive:summary"
+    ],
+    "C": [
+      "receive:summary"
+    ],
+    "D": [
+      "read:F01"
+    ]
+  },
+  "facts": [
+    {
+      "id": "F01",
+      "version": 1,
+      "day": 20,
+      "zone": "ZONE-A",
+      "source": "fixture-F01-v1"
+    },
+    {
+      "id": "F02",
+      "version": 1,
+      "day": 1,
+      "zone": "NONE",
+      "source": "fixture-F02-v1"
+    }
+  ]
+}
