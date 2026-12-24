@@ -8,7 +8,7 @@ The work studies the historical and computational meaning of traditional rules w
 
 ## Functional research scope
 
-Research functions include, but are not limited to, conditional prediction, multidimensional scenario inference, rule-based calculation, strategy comparison, risk identification, historical replay and evidence-aware information management. These functions start with the observed state, defined constraints, verified information and alternative paths. In chess, for example, a player can analyze legal moves and likely responses without knowing the opponent's future move. The analogy illustrates conditional reasoning rather than a claim of predicting every choice. Accuracy, applicability and uncertainty are evaluated per task.
+Research functions include, but are not limited to, conditional prediction, multidimensional scenario inference, rule-based calculation, strategy comparison, risk identification, historical replay and evidence-aware information management. These functions start with the observed state, defined constraints, verified information and alternative paths. In chess, for example, a player can analyze legal moves and likely responses without knowing the opponent's future move. The analogy illustrates conditional reasoning rather than a claim of predicting every choice. Accuracy, applicability and uncertainty are evaluated per task. Forecasting and reasoning about possible futures are not restricted to physical reality: in a constructed world, the explicit world rules, current state and alternative choices can define multiple possible future timelines. Games, scripted storytelling and fictional scenario design can use this approach to explore consequences and compare branches; these are target applications of the framework, not claims of a released multi-world simulation engine.
 
 ## Research layers
 
@@ -29,7 +29,7 @@ These layers describe the broader research design. The three released prototypes
 - Historical calendrical reconstruction studies, with explicit distinction between textual arithmetic and physical astronomical measurements.
 - Organization of historical astronomy, star-system, seasonal, and climate observations, preserving geography, date, edition, uncertainty and source lineage. These subjects are treated here as observation, record organization and historical comparison.
 - Conditional risk research: compare historically stated empirical rules with independently measured outcomes, preserve contrary examples, report coverage and abstain outside supported domains.
-- Reproducible historical worldbuilding for games, simulations and fiction, where traditional rules may be represented as a cultural model without claiming empirical validity.
+- Reproducible worldbuilding for games, scripted narratives, traditional storytelling and fiction, including rule-driven future scenarios, alternative plot paths and multiple simulated timelines. Traditional rules may be represented as a cultural model without claiming empirical validity.
 - Research tooling for evidence-aware agents: distinguish an observed fact, a derived value, an authorized request, and a consumer's actual receipt.
 
 ## What has been released
@@ -48,6 +48,6 @@ This is a public excerpt of a larger independent research effort. The owner reta
 
 NPS的设计起点是观察事实、记录自然与社会环境中的规律、明确规则适用条件，再据已知信息对后续可能发生的情况形成可验证的判断。这是一种条件性预测与风险规避研究，不是以迷信解释或决定个人命运。历史规则的文字复现、算法计算正确性与现实预测有效性必须分开核验；传统规则并不因年代久远而自动具备科学效力。
 
-NPS的研究功能包括但不限于条件性预测、多维度推演、规则计算、策略分析、风险识别、历史对照及证据化信息管理。类似下棋，在已知局面与规则基础上计算可行路径、分析可能响应，并随新信息修正判断。研究系统关注原始资料及版本、统一历算与时间边界、规则显式化、计算组合、信息生命周期、独立预期和真实接收的证据链。当前公开的是三个隔离的工程原型，并非完整NPS系统。古代天文、星系、季节与气候的历史材料定位于观察记录、整理和对照研究。各功能的实证资格按相应领域独立核验。经验规则的实际效用需要独立数据、对照基线、反例和后续验证。
+NPS的研究功能包括但不限于条件性预测、多维度推演、规则计算、策略分析、风险识别、历史对照及证据化信息管理。类似下棋，在已知局面与规则基础上计算可行路径、分析可能响应，并随新信息修正判断。未来预测与推演不限于现实世界，也适用于游戏规则、话本剧情、小说世界构建及多重世界线模拟：在设定的世界规则和初始状态下，对不同选择的后续发展进行分支推演和对照。研究系统关注原始资料及版本、统一历算与时间边界、规则显式化、计算组合、信息生命周期、独立预期和真实接收的证据链。当前公开的是三个隔离的工程原型，并非完整NPS系统。古代天文、星系、季节与气候的历史材料定位于观察记录、整理和对照研究。各功能的实证资格按相应领域独立核验。经验规则的实际效用需要独立数据、对照基线、反例和后续验证。
 
 完整研究资料由所有者独立保管。公开文档说明研究目标、实际可见代码、历史验证证据与未完成边界，不以资料数量或候选结果冒充正式验收。
