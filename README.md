@@ -1,31 +1,37 @@
-# NPS — Ancient-World Rules and Evidence Engine (research preview)
+# NPS | Ancient-World Rules and Evidence Engine
 
-**Open research preview (MIT). Not production-ready.**
+**Independent research project · Open research preview · MIT**
 
-NPS is an independent experimental framework for transforming historically recorded observations, traditional Chinese calendrical and cosmological rules, and explicit relationships into reproducible computation. The founding research idea is that forecasting is a conditional inference from known observations and regularities, with clear applicability and later verification, not supernatural foresight or a claim to determine personal destiny.
+NPS studies how observed facts, historical records and traditional Chinese calendrical and cosmological knowledge can be represented as explicit computational rules. Its central purpose is to use known information to reason about possible futures: identify regularities, calculate alternative developments, compare likely outcomes and assess risk within defined conditions.
 
-The broader research functions include, but are not limited to, conditional forecasting, multi-dimensional scenario analysis, rule-based inference, strategy comparison, risk identification, historical comparison and evidence-aware information management. The underlying approach is analogous to chess: use the observed state, applicable rules, possible paths and changing evidence to anticipate likely developments and evaluate alternatives. NPS is designed to support forecasting and reasoning about possible futures in both real-world and constructed rule systems. Applications include, but are not limited to, games, scripted narratives and traditional storytelling, fiction worldbuilding, branching scenario and multiple-timeline simulations, experimental rule comparison, and organizing selected historical observations of astronomy, star systems, seasons, weather, climate, natural disasters, and the evolution of human and physical geography. Historical observations may support chronological comparison and research into changing environmental and human conditions, with source and coverage limits retained.
+The approach is comparable to chess. A player analyzes the current position, legal moves and possible responses, rather than possessing certain knowledge of the opponent's next move. NPS applies this principle to real-world observations and constructed worlds alike, with predictions and scenarios qualified by their inputs, rules and evidence.
 
-This public MIT preview provides three historically exercised computational components and their bounded validation evidence. Broader empirical capabilities are evaluated separately within their applicable domains. The full research archive, formal databases and private corpora remain separate.
+[Research program / 中文研究总览](docs/research-program.md) · [Validation history](docs/validation.md) · [Temporal evaluation design](docs/temporal-evaluation.md)
 
-[Research program / 中文研究总览](docs/research-program.md) · [Validation and evidence](docs/validation.md) · [Temporal evaluation design](docs/temporal-evaluation.md)
+## Research and application areas
 
-## Components
+- **Prediction and simulation:** conditional forecasting, multidimensional scenario analysis, strategy comparison, risk identification, and branching future-timeline analysis.
+- **Historical and environmental research:** calendrical computation and the organization and comparison of selected historical astronomical and star-system observations, seasonal and weather records, climate history, natural disasters, and changes in human and physical geography.
+- **Creative worldbuilding:** games, scripted narratives, traditional storytelling, novels and simulations in which rules and initial conditions determine how alternative choices develop across multiple timelines.
+- **Evidence-aware computation:** versioned sources, rule provenance, information lifecycle, reproducible calculations, and explicit transfer of results to named consumers.
 
-- `engine/`: a standard-library Python proof of an Agent A → Formula Kernel → Agent B pipeline: schema and version checks, synthetic source provenance, deterministic normalization, SHA-256 trace and fail-closed consumer gate for the tested inputs.
-- `system/`: a separate synthetic information lifecycle simulator: versioned facts, role-based reads, bounded disclosure, invalidation, and in-memory duplicate-request handling. It is not integrated with the composition prototype.
+These are the broader research functions and intended applications, including but not limited to the areas listed above. The public release provides a reproducible foundation for that work.
 
-- `calendrical/`: an isolated calendrical and traditional astronomy arithmetic candidate: Gregorian JDN, legacy mean lunar longitude (not a precision ephemeris), mean-noon meridian, exact traditional seven-heng model, sexagenary cycle, edition-specific Na Yin and explicit supplied solar-term and civil/solar-clock rules. Timestamp consumer scope is UTC+08 years 1900–2100, not historical calendar reconstruction across dynasties.
+## Public research preview
 
-## Evidence and reproducibility
-
-| Public prototype | Historical execution | Evidence scope |
+| Component | What it implements | Historical validation |
 |---|---|---|
-| Composition | 9/9 tests | Synthetic schema, provenance, version checks, deterministic computation and consumer gating |
-| Information lifecycle | 12/12 cases | Synthetic observations, revision, access/disclosure, invalidation and in-memory replay |
-| Calendrical REV02 | 14/14 normal; 14/14 optimized | Arithmetic and supplied reference fixtures; first revision 13/14 in each mode retained |
+| [Composition engine](engine/) | Agent A → Formula Kernel → Agent B: schema and version checking, synthetic provenance, deterministic normalization, SHA-256 trace and consumer gating | 9/9 tests |
+| [Information lifecycle](system/) | Separate in-memory model of facts, revisions, observations, role-based access, controlled disclosure, invalidation and duplicate-request replay | 12/12 cases |
+| [Calendrical arithmetic](calendrical/) | Gregorian JDN, legacy mean lunar longitude, mean-noon meridian, seven-heng rational arithmetic, sexagenary cycle, edition-specific Na Yin, supplied solar-term and clock-boundary rules | REV02: 14/14 normal; 14/14 optimized |
 
-The [35-case catalog](docs/case-catalog.csv) enumerates the published test methods and cases, and the [reference inventory](docs/reference-inventory.json) records the sizes of the already released fixture arrays (including 60 edition comparison rows). These are not 35 independent real-world observations, a forecast accuracy figure, or a new execution result. The [source manifest](SOURCE_MANIFEST.json) records source lineage for the initial preview. All reported execution counts are historical, not a fresh run of this documentation update.
+The three components are isolated research prototypes. The calendrical timestamp profile is UTC+08, 1900–2100; its legacy arithmetic and supplied reference fixtures are not a precision ephemeris or a reconstruction of historical calendars across dynasties.
+
+### Evidence and reproducibility
+
+The [35-case catalog](docs/case-catalog.csv) identifies published test methods and cases. The [reference inventory](docs/reference-inventory.json) indexes the already released fixture arrays, including 60 edition-comparison rows. The [source manifest](SOURCE_MANIFEST.json) records the provenance and SHA-256 identities of the initial source release.
+
+The validation counts above come from documented historical executions. The first calendrical revision's 13/14 result in each mode is retained in the validation history; REV02 corrected the clock-input boundary. These results describe bounded computational and synthetic-fixture tests, not empirical forecast accuracy or a new test run.
 
 ## Try locally
 
@@ -38,16 +44,16 @@ python3 -IBS calendrical/04_tests/test_d_calendar_candidate_rev02.py
 python3 -IBSO calendrical/04_tests/test_d_calendar_candidate_rev02.py
 ```
 
-Historical results are described in [docs/validation.md](docs/validation.md). The second runner changes only the original fixed machine path to the checkout-relative root; it retains its case assertions. This preview is not a claim that external users have validated it or that professional rules are scientifically validated.
+The information-lifecycle runner adapts the original fixed path for this checkout; its case assertions are retained.
 
-## Validation scope
+## Research qualification and maintenance
 
-The in-process seal and simulated audit hook are demonstrations, not adversarial security boundaries. No production authorization, persistent transactions, concurrency, enterprise authentication or external service integration is established. The engineering and lifecycle fixtures are synthetic. Calendrical fixtures include legacy arithmetic, named transcription-derived tables, previously recorded term seconds and explicitly synthetic cross-year examples; they are not astronomical ground truth. Historical astronomy, star-system, weather, climate, natural-disaster, human-geography and physical-geography records are treated as observation and comparison material. The current evidence covers the three published components; empirical forecasting skill is a separate qualification measured against independent outcomes and appropriate baselines. See the integrity manifest for the exact source relationship.
+Computational correctness, source fidelity, empirical prediction performance and operational integration are assessed separately. Historical astronomy, weather, climate, natural disasters and geographic change are research material for observation records and evidence-based comparison. Broader forecasting performance is to be measured within its stated domain against independent outcomes and baselines. The [temporal evaluation design](docs/temporal-evaluation.md) explains the proposed controls.
 
-## Maintenance
+The current prototypes use synthetic or supplied reference inputs. In-process seals and simulated audit hooks are demonstrations rather than adversarial security boundaries; production authorization, persistence, concurrency, enterprise authentication and external service integration are outside this preview's demonstrated scope.
 
-This is the owner-approved, narrowly scoped initial open release. The project aims to support reproducible examples, issue triage, regression tests and clear evidence boundaries. No third-party adoption or approved grant is claimed. Planned maintenance includes documented regression cases, source and edition provenance, counterexample preservation and bounded temporal evaluation. Unreleased research assets remain separate and are not needed to reproduce the public examples.
+Maintenance focuses on source provenance, reproducible examples, regression tests, counterexamples and measured evaluation. The full research archive, private source material and formal databases are maintained separately from this public release.
 
 ## License
 
-[MIT](LICENSE) for the released software and original documentation, to the extent of the maintainer's rights. Identified historical source editions and reference evidence retain their provenance and any applicable third-party rights.
+[MIT](LICENSE) applies to the released software and original documentation to the extent of the maintainer's rights. Identified historical source editions and reference evidence retain their provenance and applicable third-party rights.
