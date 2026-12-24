@@ -1,0 +1,30 @@
+{
+  "purpose": "Read-only inventory of already released fixture arrays; not collected weather data or newly run results.",
+  "source": "calendrical/03_reference/d_calendar_vectors.json",
+  "counts": {
+    "wp04": {
+      "mean_moon_angle_vectors": 6,
+      "mean_noon_meridian_vectors": 6,
+      "seven_heng_rational_vectors": 7
+    },
+    "wp05": {
+      "jie_axes": 12,
+      "excluded_zhongqi_vectors": 2,
+      "supplied_term_instants": 3,
+      "supplied_boundary_pillars": 3,
+      "synthetic_cross_year_terms": 7,
+      "synthetic_selection_vectors": 7,
+      "solar_clock_vectors": 4
+    },
+    "wp06": {
+      "edition_comparison_rows": 60,
+      "negative_vectors": 8,
+      "cyclic_shift_vectors": 4
+    }
+  },
+  "caveats": [
+    "Rows may overlap or be reused by tests. Do not add them as an independent sample count.",
+    "The named historical transcriptions are editions, not physical observations.",
+    "Historical suite outcome is documented in docs/validation.md; current checkout has not been executed for this documentation amendment."
+  ]
+}
