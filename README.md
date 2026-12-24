@@ -4,7 +4,9 @@
 
 NPS is an independent experimental framework for transforming historically recorded observations, traditional Chinese calendrical and cosmological rules, and explicit relationships into reproducible computation. The founding research idea is that forecasting is a conditional inference from known observations and regularities, with clear applicability and later verification, not supernatural foresight or a claim to determine personal destiny.
 
-The broader project studies evidence provenance, temporal context, deterministic rule execution, composition, information lifecycle, historical comparison, and bounded risk assessment. Intended uses include historically informed games and fiction, experimental rule comparison, and organizing historical observations of astronomy, star systems, seasons and climate. This public preview extracts actual historically exercised code; it is neither the complete NPS system nor a validated physical or forecasting model. It does not contain formal databases, private corpora or production credentials.
+The broader research functions include, but are not limited to, conditional forecasting, multi-dimensional scenario analysis, rule-based inference, strategy comparison, risk identification, historical comparison and evidence-aware information management. The underlying approach is analogous to chess: use the observed state, applicable rules, possible paths and changing evidence to anticipate likely developments and evaluate alternatives. Intended applications include historically informed games and fiction, experiments comparing rules, and organizing historical observations of astronomy, star systems, seasons and climate.
+
+This public MIT preview provides three historically exercised computational components and their bounded validation evidence. Broader empirical capabilities are evaluated separately within their applicable domains. The full research archive, formal databases and private corpora remain separate.
 
 [Research program / 中文研究总览](docs/research-program.md) · [Validation and evidence](docs/validation.md) · [Temporal evaluation design](docs/temporal-evaluation.md)
 
@@ -38,9 +40,9 @@ python3 -IBSO calendrical/04_tests/test_d_calendar_candidate_rev02.py
 
 Historical results are described in [docs/validation.md](docs/validation.md). The second runner changes only the original fixed machine path to the checkout-relative root; it retains its case assertions. This preview is not a claim that external users have validated it or that professional rules are scientifically validated.
 
-## Limitations
+## Validation scope
 
-The in-process seal and simulated audit hook are demonstrations, not adversarial security boundaries. No production authorization, persistent transactions, concurrency, enterprise authentication or external service integration is established. The engineering and lifecycle fixtures are synthetic. Calendrical fixtures include legacy arithmetic, named transcription-derived tables, previously recorded term seconds and explicitly synthetic cross-year examples; they are not astronomical ground truth. Astronomy/star-system and climate observation-record collection is an intended research use, not a module demonstrated by this preview. The broader research studies conditional prediction and risk avoidance as a research objective; this release does not demonstrate empirical forecasting capability or claim prediction of physical astronomy, star-system motion or climate. See the integrity manifest for the exact source relationship.
+The in-process seal and simulated audit hook are demonstrations, not adversarial security boundaries. No production authorization, persistent transactions, concurrency, enterprise authentication or external service integration is established. The engineering and lifecycle fixtures are synthetic. Calendrical fixtures include legacy arithmetic, named transcription-derived tables, previously recorded term seconds and explicitly synthetic cross-year examples; they are not astronomical ground truth. Historical astronomy, star-system and climate records are treated as observation and comparison material. The current evidence covers the three published components; empirical forecasting skill is a separate qualification measured against independent outcomes and appropriate baselines. See the integrity manifest for the exact source relationship.
 
 ## Maintenance
 
