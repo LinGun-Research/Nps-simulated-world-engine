@@ -1,53 +1,87 @@
-# Research program / 研究总览
+# NPS Research Program | NPS研究总览
 
-## Motivation and origin
+## 1. Research purpose
 
-NPS is an independent research project investigating whether historically recorded observations, traditional Chinese calendrical and cosmological rules, and explicit computational relationships can be represented as a traceable, testable system. Its founding idea is that a forecast is a conditional inference from known facts and regularities, not a claim of supernatural foresight. Observing the environment, recognizing a recurring pattern, defining its applicability, calculating a result, and comparing it against later evidence are distinct steps.
+NPS is an independent research project centered on observation, regularity and computational inference. It investigates how historical observations, traditional Chinese calendrical and cosmological rules, and explicit relationships can be translated into auditable computation, then used to analyze possible developments and risks.
 
-The work studies the historical and computational meaning of traditional rules without assuming that a rule is empirically valid merely because it is old. A traditional mathematical model may accurately reproduce a text and still fail as a physical model. A useful risk signal can be probabilistic and locally applicable; it is not a guarantee or a decision-maker.
+A forecast in this framework is a conditional judgment about a future state based on available evidence and applicable rules. Its value lies in correctly identifying the relevant conditions, calculating alternatives, updating judgments when information changes, and measuring the outcome. A historical rule can be reproduced accurately as a textual or mathematical model while still requiring independent empirical evaluation.
 
-## Functional research scope
+## 2. Functional research scope
 
-Research functions include, but are not limited to, conditional prediction, multidimensional scenario inference, rule-based calculation, strategy comparison, risk identification, historical replay and evidence-aware information management. These functions start with the observed state, defined constraints, verified information and alternative paths. In chess, for example, a player can analyze legal moves and likely responses without knowing the opponent's future move. The analogy illustrates conditional reasoning rather than a claim of predicting every choice. Accuracy, applicability and uncertainty are evaluated per task. Forecasting and reasoning about possible futures are not restricted to physical reality: in a constructed world, the explicit world rules, current state and alternative choices can define multiple possible future timelines. Games, scripted storytelling and fictional scenario design can use this approach to explore consequences and compare branches; these are target applications of the framework, not claims of a released multi-world simulation engine.
+The project is designed for functions including, but not limited to, conditional prediction, multidimensional inference, scenario simulation, rule-based computation, strategy analysis, risk identification, historical comparison and evidence-aware information management.
 
-## Research layers
+A useful analogy is chess: possible continuations of a position depend on its observed state, legal moves, the choices available to both players and evidence about their likely responses. By calculating branches and evaluating alternatives, a player can prepare for what may happen without knowing every future move. The same general approach can be applied to a constructed world with explicit rules and initial conditions, where different decisions lead to different possible timelines.
 
-| Layer | Question | Present public evidence |
+### Application domains
+
+| Domain | Intended research uses |
+|---|---|
+| Historical time and astronomy | Calendar systems, solar-term boundaries, traditional astronomical arithmetic, and historical observations of celestial objects and star systems |
+| Environmental history and geography | Selected historical weather, climate, seasons and natural-disaster records; chronological comparison of human geography (settlement, land use, population and cultural context) and physical geography (landforms, rivers, coastlines and environmental conditions), where records support it |
+| Conditional prediction and risk analysis | Evaluate rules against independent outcomes; compare alternatives and baselines; identify applicable conditions and uncertainty |
+| Creative simulation | Games, scripted narratives, traditional storytelling, novels and worldbuilding; rule-driven plots, alternative futures and multiple simulated timelines |
+| Reproducible computation | Evidence-aware agent composition, source lineage, versioned calculations and actual result receipt |
+
+The historical environmental and astronomical subjects are framed as observation, record organization and comparison. Forecasting within a real-world domain requires independent empirical qualification; within a constructed world the rules can instead define the simulated outcomes. Both uses share the same evidence-aware approach, while their validation standards differ.
+
+## 3. Research architecture
+
+The research separates the following layers so that evidence, calculations and downstream use are not conflated:
+
+| Layer | Main function | Present public evidence |
 |---|---|---|
-| Source and observation | What was observed, by whom, when, and under which source edition? | Named synthetic source identities and selected reference vectors |
-| Time and context | Which timestamp, calendar, geographic frame, edition and boundary policy apply? | Bounded calendrical arithmetic and explicit supplied boundary instants |
-| Rule representation | What are the exact input domain, transform, version and invalid-input behavior? | Deterministic composition proof and calendrical functions |
-| Composition | Can a produced value enter a named computation and reach an intended consumer? | Synthetic A → Formula Kernel → B path with a trace and rejection checks |
-| Information lifecycle | Can revision, re-observation, authorization, disclosure and replay remain distinct? | Isolated in-memory simulator and 12 historical cases |
-| Historical comparison | Does the rule agree with independent, relevant observations available in the evaluation design? | Protocol proposed; no public forecast experiment yet |
-| Risk assessment | Does a rule add useful information compared with ordinary baselines, within a stated domain? | Research objective, empirical qualification pending |
+| Sources and observations | Identify the record, origin, version, date and uncertainty | Named synthetic source identities and selected reference vectors |
+| Temporal and spatial context | Resolve calendar, timestamp, geographic frame, edition and boundary policy | Bounded calendrical arithmetic and supplied term instants |
+| Rule representation | Define inputs, applicability, transformation, version and rejection behavior | Deterministic composition and calendrical functions |
+| Calculation and composition | Produce and transfer a traceable result to a named consumer | Synthetic A → Formula Kernel → B path |
+| Information lifecycle | Preserve revisions, prior observations, access rules, disclosure and replay | Separate in-memory simulator and 12 historical cases |
+| Scenario and outcome evaluation | Compare conditional predictions with independent outcomes and ordinary baselines | Proposed temporal evaluation protocol; empirical qualification pending |
 
-These layers describe the broader research design. The three released prototypes are separate and are not represented as an integrated operational system.
+These layers describe the broader design. The released prototypes are separate components, not a claim of full operational integration.
 
-## Scientific and historical use cases
+## 4. Evidence and evaluation
 
-- Historical calendrical reconstruction studies, with explicit distinction between textual arithmetic and physical astronomical measurements.
-- Organization of selected historical astronomy, star-system, seasonal, weather, climate and natural-disaster observations, preserving geography, date, edition, uncertainty and source lineage. Historical changes in human geography (settlement, land use, population and cultural context where supported by records) and physical geography (landforms, rivers, coastlines and environmental conditions) can be studied through chronological comparison and documented change. These subjects are treated here as observation, record organization and historical comparison; no unsupported historical coverage or event-specific predictive skill is asserted.
-- Conditional risk research: compare historically stated empirical rules with independently measured outcomes, preserve contrary examples, report coverage and abstain outside supported domains.
-- Reproducible worldbuilding for games, scripted narratives, traditional storytelling and fiction, including rule-driven future scenarios, alternative plot paths and multiple simulated timelines. Traditional rules may be represented as a cultural model without claiming empirical validity.
-- Research tooling for evidence-aware agents: distinguish an observed fact, a derived value, an authorized request, and a consumer's actual receipt.
+The public MIT preview contains three historically exercised Python prototypes, associated tests, selected reference vectors and source digests. Historical validation records show 9/9 composition tests, 12/12 lifecycle cases, and 14/14 calendrical REV02 tests in each normal and optimized mode. The first calendrical failure remains documented.
 
-## What has been released
+- [Validation history](validation.md)
+- [35-case catalog](case-catalog.csv)
+- [Reference inventory](reference-inventory.json)
+- [Source manifest](../SOURCE_MANIFEST.json)
 
-The initial MIT preview includes three small Python prototypes, their original or explicitly portable test sources, selected reference vectors, and source digests. See [validation history](validation.md), [case catalog](case-catalog.csv), [reference inventory](reference-inventory.json) and the root [source manifest](../SOURCE_MANIFEST.json). The 35 catalog entries identify test methods/cases, not independent real-world observations or a combined production score. Historical execution is documented separately.
+The [temporal evaluation protocol](temporal-evaluation.md) describes separating information available at a defined time from outcomes revealed later. Independent reference data, frozen expectations, counterexamples, suitable baselines and explicit uncertainty are central to evaluation. Arithmetic correctness, fidelity to a historical source, empirical prediction performance and operational consumption are distinct questions.
 
-## Evaluation plan
+Current evidence is bounded to the released components and their respective fixtures. Broader modules and data remain in the owner's independently maintained research archive. Further releases require source rights and scope review.
 
-The proposed [temporal evaluation protocol](temporal-evaluation.md) keeps evidence available at a historical cutoff separate from later outcomes, compares against ordinary baselines, and distinguishes correctness of arithmetic from empirical validity. It is a design description, not an executed capability or a claim that a vendor was integrated.
+---
 
-## Release and maintenance boundaries
+# 中文研究总览
 
-This is a public excerpt of a larger independent research effort. The owner retains the original research archive and unreleased assets separately. No private corpora, internal repositories, production controls, personal records, credentials, or raw restricted-source material are needed to understand or reproduce the public examples. Additional source modules require separate scope and rights review. No institutional affiliation, third-party validation, grant approval, or broad predictive accuracy is asserted. The research does not provide medical diagnosis, financial recommendations, or determinative personal predictions.
+## 一、研究定位
 
-## 中文概述
+NPS是一项以事实观察、规律归纳和计算推演为基础的独立研究。它将传统中国历法、天文与宇宙观中的历史记录、规则及事物之间的关系转化为可计算、可追溯、可检验的模型，以已掌握的信息推演未来可能发生的情况，并为风险识别和策略分析提供参考。
 
-NPS的设计起点是观察事实、记录自然与社会环境中的规律、明确规则适用条件，再据已知信息对后续可能发生的情况形成可验证的判断。这是一种条件性预测与风险规避研究，不是以迷信解释或决定个人命运。历史规则的文字复现、算法计算正确性与现实预测有效性必须分开核验；传统规则并不因年代久远而自动具备科学效力。
+这一理念类似下棋：根据当前局面、行棋规则、对手可能的选择以及已观察到的行为，计算不同路径及其后续影响。它依赖对事实和规律的掌握，而不是预先知道每一步结果。
 
-NPS的研究功能包括但不限于条件性预测、多维度推演、规则计算、策略分析、风险识别、历史对照及证据化信息管理。类似下棋，在已知局面与规则基础上计算可行路径、分析可能响应，并随新信息修正判断。未来预测与推演不限于现实世界，也适用于游戏规则、话本剧情、小说世界构建及多重世界线模拟：在设定的世界规则和初始状态下，对不同选择的后续发展进行分支推演和对照。研究系统关注原始资料及版本、统一历算与时间边界、规则显式化、计算组合、信息生命周期、独立预期和真实接收的证据链。当前公开的是三个隔离的工程原型，并非完整NPS系统。部分历史天气、气候、自然灾害、古代天文与星系观测，以及人文地理和自然地理的演化（聚落、土地利用、水系、地貌等），均可作为历史资料的观察记录、时序整理、变化对照与研究对象。各功能的实证资格按相应领域独立核验。经验规则的实际效用需要独立数据、对照基线、反例和后续验证。
+## 二、功能与应用范围
 
-完整研究资料由所有者独立保管。公开文档说明研究目标、实际可见代码、历史验证证据与未完成边界，不以资料数量或候选结果冒充正式验收。
+NPS的研究功能包括但不限于条件性预测、多维度推演、规则计算、策略分析、风险识别、历史对照及证据化信息管理。未来推演不限于现实世界，也可用于依据设定规则运行的虚构世界。
+
+| 应用领域 | 研究内容 |
+|---|---|
+| 古代天文与历算 | 历法、节气、传统天文算术、天体及星系的历史观察记录 |
+| 环境历史与地理演化 | 部分历史天气、季节、气候、自然灾害记录；人文地理中的聚落、土地利用、人口和文化环境变化；自然地理中的地貌、水系、海岸线等演化 |
+| 预测与风险分析 | 基于已知事实和规律形成条件性判断，对照实际结果，分析风险和不同可能路径 |
+| 游戏与创作模拟 | 游戏规则、话本剧情、小说、虚构世界构建及多重世界线模拟，根据初始状态和不同选择推演后续发展 |
+| 计算与信息系统 | 规则组合、历算接口、数据版本、信息生命周期、来源追溯及结果接收与验证 |
+
+历史天文、天气、气候、自然灾害和地理变化以可核验的观察记录、时序整理及历史对照为研究材料；现实世界的预测价值应通过独立观测验证。虚构世界的推演则依据预先设定的规则和初始条件，两者使用不同的评价依据。
+
+## 三、研究结构
+
+NPS将研究分为来源与观察、时间与空间基准、规则表示、计算组合、信息生命周期、场景推演与结果评价六个层次。各层分别记录输入、约束、版本、结果和接收证据，避免把传统规则复现、计算准确性和现实作用混为一谈。
+
+## 四、公开成果与验证
+
+本次MIT开放预览包含三个独立原型：组合计算引擎、信息生命周期模拟系统、传统天文历算模块。已有历史测试记录分别为9/9、12/12以及历算REV02普通与优化模式各14/14；首轮失败保留。公开的[35项测试目录](case-catalog.csv)、[参考数据索引](reference-inventory.json)和[源件摘要](../SOURCE_MANIFEST.json)支持复查具体证据，而不以工程案例数量替代现实预测准确率。
+
+具体评估遵循[时间隔离与独立验证方案](temporal-evaluation.md)，区分当前公开代码已覆盖的功能、待验证能力和各自适用范围。完整研究资料由所有者独立保管，公开范围遵循原件权利和授权。
