@@ -33,18 +33,18 @@
     "file": "calendrical/02_candidate/d_calendar_candidate_rev02.py",
     "original_sha256": "a446cb59553d71aff5617b256ad053e3cb8594d9b1c1b5e8fb66ea88c0f9cb21",
     "staged_sha256": "a446cb59553d71aff5617b256ad053e3cb8594d9b1c1b5e8fb66ea88c0f9cb21",
-    "change": "exact copy, publication rights pending owner review"
+    "change": "exact copy; bounded publication authorized by owner 2026-12-24"
   },
   {
     "file": "calendrical/04_tests/test_d_calendar_candidate_rev02.py",
     "original_sha256": "1a76bc5b2240cb7a1e6b90f9939a54b0abf332f8b3f4c01fa270ff5c5d97fe5d",
     "staged_sha256": "1a76bc5b2240cb7a1e6b90f9939a54b0abf332f8b3f4c01fa270ff5c5d97fe5d",
-    "change": "exact copy, publication rights pending owner review"
+    "change": "exact copy; bounded publication authorized by owner 2026-12-24"
   },
   {
     "file": "calendrical/03_reference/d_calendar_vectors.json",
     "original_sha256": "bbab1974ea445bc5bf598ba8b87e41cf98c9d6c5c923d7fa411da52cf3158c74",
     "staged_sha256": "bbab1974ea445bc5bf598ba8b87e41cf98c9d6c5c923d7fa411da52cf3158c74",
-    "change": "exact copy, publication rights pending owner review"
+    "change": "exact copy; bounded publication authorized by owner 2026-12-24"
   }
 ]

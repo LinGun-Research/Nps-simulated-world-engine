@@ -1,6 +1,6 @@
 # NPS — Ancient-World Rules and Evidence Engine (research preview)
 
-**Review preview. Not yet licensed for open-source distribution. Not production-ready.**
+**Open research preview (MIT). Not production-ready.**
 
 NPS is an experimental framework for representing traditional Chinese cosmological and calendrical rules as explicit, reproducible computation. Intended applications include historically informed game worlds, fiction worldbuilding, experimental rule comparison and organizing historical observations of astronomy, star systems, seasonal and climate records. This preview extracts actual historically exercised code, not a complete engine or a scientific model of physical reality. It does not contain formal databases, private corpora or production credentials.
 
@@ -30,4 +30,8 @@ The in-process seal and simulated audit hook are demonstrations, not adversarial
 
 ## Maintenance
 
-The owner is preparing a narrowly scoped public release with reproducible examples, issue triage, regression tests and clear evidence boundaries. No third-party adoption or approved grant is claimed.
+This is the owner-approved, narrowly scoped initial open release. The project aims to support reproducible examples, issue triage, regression tests and clear evidence boundaries. No third-party adoption or approved grant is claimed.
+
+## License
+
+[MIT](LICENSE) for the released software and original documentation, to the extent of the maintainer's rights. Identified historical source editions and reference evidence retain their provenance and any applicable third-party rights.

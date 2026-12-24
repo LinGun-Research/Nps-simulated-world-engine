@@ -1,5 +1,7 @@
-# Publication gate
+# Publication scope
 
-Private review staging. Before making this repository public, the owner must approve these exact modules (including the calendrical transcription-derived lookup tables and reference vectors), choose an open-source license and confirm rights to publish. No private corpus, full original archive, historical repository history, internal paths, secrets, user data, or formal NPS controls belong in this public preview.
+This initial open research preview was approved by the owner on 2026-12-24. The release includes only the composition proof harness, synthetic information-lifecycle example, calendrical arithmetic candidate, associated tests and selected reference vectors, and explanatory docs. See SOURCE_MANIFEST.json for source identities and the derived runner's sole portability change.
 
-No institutional affiliation, user/adoption numbers, or formal professional acceptance are claimed. The intended application concerns actual maintenance of a small, reproducible engineering project. Eligibility and selection are not guaranteed.
+MIT applies to the released software and original documentation to the extent of the maintainer's rights. Historical source identities and any third-party rights remain separate. No private corpus, full original archive, historical repository history, internal absolute paths, secrets, user data or formal NPS control database is included.
+
+Historical isolated results are not current production acceptance, predictive capability, external adoption or proof of third-party verification. Future use for organizing records of astronomy, star systems, seasons and climate is a research direction, not a demonstrated scientific prediction function.
