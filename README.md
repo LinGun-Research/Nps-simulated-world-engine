@@ -2,7 +2,11 @@
 
 **Open research preview (MIT). Not production-ready.**
 
-NPS is an experimental framework for representing traditional Chinese cosmological and calendrical rules as explicit, reproducible computation. Intended applications include historically informed game worlds, fiction worldbuilding, experimental rule comparison and organizing historical observations of astronomy, star systems, seasonal and climate records. This preview extracts actual historically exercised code, not a complete engine or a scientific model of physical reality. It does not contain formal databases, private corpora or production credentials.
+NPS is an independent experimental framework for transforming historically recorded observations, traditional Chinese calendrical and cosmological rules, and explicit relationships into reproducible computation. The founding research idea is that forecasting is a conditional inference from known observations and regularities, with clear applicability and later verification, not supernatural foresight or a claim to determine personal destiny.
+
+The broader project studies evidence provenance, temporal context, deterministic rule execution, composition, information lifecycle, historical comparison, and bounded risk assessment. Intended uses include historically informed games and fiction, experimental rule comparison, and organizing historical observations of astronomy, star systems, seasons and climate. This public preview extracts actual historically exercised code; it is neither the complete NPS system nor a validated physical or forecasting model. It does not contain formal databases, private corpora or production credentials.
+
+[Research program / 中文研究总览](docs/research-program.md) · [Validation and evidence](docs/validation.md) · [Temporal evaluation design](docs/temporal-evaluation.md)
 
 ## Components
 
@@ -10,6 +14,16 @@ NPS is an experimental framework for representing traditional Chinese cosmologic
 - `system/`: a separate synthetic information lifecycle simulator: versioned facts, role-based reads, bounded disclosure, invalidation, and in-memory duplicate-request handling. It is not integrated with the composition prototype.
 
 - `calendrical/`: an isolated calendrical and traditional astronomy arithmetic candidate: Gregorian JDN, legacy mean lunar longitude (not a precision ephemeris), mean-noon meridian, exact traditional seven-heng model, sexagenary cycle, edition-specific Na Yin and explicit supplied solar-term and civil/solar-clock rules. Timestamp consumer scope is UTC+08 years 1900–2100, not historical calendar reconstruction across dynasties.
+
+## Evidence and reproducibility
+
+| Public prototype | Historical execution | Evidence scope |
+|---|---|---|
+| Composition | 9/9 tests | Synthetic schema, provenance, version checks, deterministic computation and consumer gating |
+| Information lifecycle | 12/12 cases | Synthetic observations, revision, access/disclosure, invalidation and in-memory replay |
+| Calendrical REV02 | 14/14 normal; 14/14 optimized | Arithmetic and supplied reference fixtures; first revision 13/14 in each mode retained |
+
+The [35-case catalog](docs/case-catalog.csv) enumerates the published test methods and cases, and the [reference inventory](docs/reference-inventory.json) records the sizes of the already released fixture arrays (including 60 edition comparison rows). These are not 35 independent real-world observations, a forecast accuracy figure, or a new execution result. The [source manifest](SOURCE_MANIFEST.json) records source lineage for the initial preview. All reported execution counts are historical, not a fresh run of this documentation update.
 
 ## Try locally
 
@@ -26,11 +40,11 @@ Historical results are described in [docs/validation.md](docs/validation.md). Th
 
 ## Limitations
 
-The in-process seal and simulated audit hook are demonstrations, not adversarial security boundaries. No production authorization, persistent transactions, concurrency, enterprise authentication or external service integration is established. The engineering and lifecycle fixtures are synthetic. Calendrical fixtures include legacy arithmetic, named transcription-derived tables, previously recorded term seconds and explicitly synthetic cross-year examples; they are not astronomical ground truth. Astronomy/star-system and climate observation-record collection is an intended research use, not a module demonstrated by this preview. No prediction capability is claimed. See the integrity manifest for the exact source relationship.
+The in-process seal and simulated audit hook are demonstrations, not adversarial security boundaries. No production authorization, persistent transactions, concurrency, enterprise authentication or external service integration is established. The engineering and lifecycle fixtures are synthetic. Calendrical fixtures include legacy arithmetic, named transcription-derived tables, previously recorded term seconds and explicitly synthetic cross-year examples; they are not astronomical ground truth. Astronomy/star-system and climate observation-record collection is an intended research use, not a module demonstrated by this preview. The broader research studies conditional prediction and risk avoidance as a research objective; this release does not demonstrate empirical forecasting capability or claim prediction of physical astronomy, star-system motion or climate. See the integrity manifest for the exact source relationship.
 
 ## Maintenance
 
-This is the owner-approved, narrowly scoped initial open release. The project aims to support reproducible examples, issue triage, regression tests and clear evidence boundaries. No third-party adoption or approved grant is claimed.
+This is the owner-approved, narrowly scoped initial open release. The project aims to support reproducible examples, issue triage, regression tests and clear evidence boundaries. No third-party adoption or approved grant is claimed. Planned maintenance includes documented regression cases, source and edition provenance, counterexample preservation and bounded temporal evaluation. Unreleased research assets remain separate and are not needed to reproduce the public examples.
 
 ## License
 
