@@ -1,6 +1,6 @@
 # Proposed temporal evaluation protocol
 
-**Status: design proposal; not run or integrated.** The public repository contains no weather prediction benchmark and no demonstrated historical web retrieval module.
+**Status: proposed evaluation design, not an executed or integrated benchmark.** This protocol describes how to evaluate forecasts and scenario reasoning against independent evidence while preserving the information boundary.
 
 ## 1. Separate observation and judgment
 
@@ -33,7 +33,7 @@ If an outcome is already encoded in a pretrained language model's knowledge, tim
 
 ## 3. Example of a bounded research question
 
-A traditional observation rule might associate visible stars on a particular evening with clear conditions the following day. Define the observing site, season, fixed observation time, measured cloud cover and next-day outcome. Compare a rule to climatological prevalence and simple persistence, and document false positives, cloud cover and precipitation separately. Do not guarantee that the following day will be clear, or treat the illustration as a working NPS weather module.
+A traditional observation rule might associate visible stars on a particular evening with clear conditions the following day. Define the observing site, season, fixed observation time, measured cloud cover and next-day outcome. Compare a rule to climatological prevalence and simple persistence, and document false positives, cloud cover and precipitation separately. This illustrates a conditional signal and a testable hypothesis, not a measured NPS weather result.
 
 For a categorical forecast, report raw counts, coverage, error among accepted cases, and acceptance outside the valid domain when labels permit. For a probability forecast use a stated scoring rule (e.g. Brier score). Report both prediction and abstention. A rule that abstains on everything cannot demonstrate accepted-case accuracy.
 
@@ -50,4 +50,4 @@ A local sealed dataset, independently maintained outcome labels or prospective p
 - Empirical: a comparison against independent observations within a defined domain.
 - Unknown/hold: missing authority, source identity, applicability, outcome or consumption proof.
 
-These labels should never be collapsed into a generic "pass". No new claim of predictive capacity for physical astronomy, star-system or climate behavior is made by this public preview.
+These labels distinguish the evidence available for each function. Historical observation records, computation checks and independently measured forecasting results remain separate.
