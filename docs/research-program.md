@@ -6,6 +6,10 @@ NPS is an independent research project investigating whether historically record
 
 The work studies the historical and computational meaning of traditional rules without assuming that a rule is empirically valid merely because it is old. A traditional mathematical model may accurately reproduce a text and still fail as a physical model. A useful risk signal can be probabilistic and locally applicable; it is not a guarantee or a decision-maker.
 
+## Functional research scope
+
+Research functions include, but are not limited to, conditional prediction, multidimensional scenario inference, rule-based calculation, strategy comparison, risk identification, historical replay and evidence-aware information management. These functions start with the observed state, defined constraints, verified information and alternative paths. In chess, for example, a player can analyze legal moves and likely responses without knowing the opponent's future move. The analogy illustrates conditional reasoning rather than a claim of predicting every choice. Accuracy, applicability and uncertainty are evaluated per task.
+
 ## Research layers
 
 | Layer | Question | Present public evidence |
@@ -23,7 +27,7 @@ These layers describe the broader research design. The three released prototypes
 ## Scientific and historical use cases
 
 - Historical calendrical reconstruction studies, with explicit distinction between textual arithmetic and physical astronomical measurements.
-- Organization of historical astronomy, star-system, seasonal, and climate observations, preserving geography, date, edition, uncertainty and source lineage. The public release does not claim an operational forecasting module for these subjects.
+- Organization of historical astronomy, star-system, seasonal, and climate observations, preserving geography, date, edition, uncertainty and source lineage. These subjects are treated here as observation, record organization and historical comparison.
 - Conditional risk research: compare historically stated empirical rules with independently measured outcomes, preserve contrary examples, report coverage and abstain outside supported domains.
 - Reproducible historical worldbuilding for games, simulations and fiction, where traditional rules may be represented as a cultural model without claiming empirical validity.
 - Research tooling for evidence-aware agents: distinguish an observed fact, a derived value, an authorized request, and a consumer's actual receipt.
@@ -44,6 +48,6 @@ This is a public excerpt of a larger independent research effort. The owner reta
 
 NPS的设计起点是观察事实、记录自然与社会环境中的规律、明确规则适用条件，再据已知信息对后续可能发生的情况形成可验证的判断。这是一种条件性预测与风险规避研究，不是以迷信解释或决定个人命运。历史规则的文字复现、算法计算正确性与现实预测有效性必须分开核验；传统规则并不因年代久远而自动具备科学效力。
 
-研究系统关注原始资料及版本、统一历算与时间边界、规则显式化、计算组合、信息生命周期、独立预期和真实接收的证据链。当前公开的是三个隔离的工程原型，并非完整NPS系统。古代天文、星系、季节与气候的历史材料目前仅定位于观察记录、整理和对照研究，不宣称已实现相关预测能力。经验规则的实际效用需要独立数据、对照基线、反例和后续验证。
+NPS的研究功能包括但不限于条件性预测、多维度推演、规则计算、策略分析、风险识别、历史对照及证据化信息管理。类似下棋，在已知局面与规则基础上计算可行路径、分析可能响应，并随新信息修正判断。研究系统关注原始资料及版本、统一历算与时间边界、规则显式化、计算组合、信息生命周期、独立预期和真实接收的证据链。当前公开的是三个隔离的工程原型，并非完整NPS系统。古代天文、星系、季节与气候的历史材料定位于观察记录、整理和对照研究。各功能的实证资格按相应领域独立核验。经验规则的实际效用需要独立数据、对照基线、反例和后续验证。
 
 完整研究资料由所有者独立保管。公开文档说明研究目标、实际可见代码、历史验证证据与未完成边界，不以资料数量或候选结果冒充正式验收。
