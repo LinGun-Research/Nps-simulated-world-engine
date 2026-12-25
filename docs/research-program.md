@@ -4,7 +4,7 @@
 
 NPS is an independent research project centered on observation, regularity and computational inference. It investigates how historical observations, traditional Chinese calendrical and cosmological rules, and explicit relationships can be translated into auditable computation, then used to analyze possible developments and risks.
 
-A forecast in this framework is a conditional judgment about a future state based on available evidence and applicable rules. Its value lies in correctly identifying the relevant conditions, calculating alternatives, updating judgments when information changes, and measuring the outcome. A historical rule can be reproduced accurately as a textual or mathematical model while still requiring independent empirical evaluation.
+A forecast in this framework is a conditional judgment about a future state based on available evidence and applicable rules. Given defined initial conditions and validated rules, the approach supports reasoning about possible future pathways and comparing alternative outcomes. The released prototypes already demonstrate bounded rule-driven transitions, including calendrical boundary changes and simulated information-state changes. Some outcomes are directly calculable from well-defined rules; others depend on incomplete observations, competing influences or uncertain conditions. The value lies in identifying those conditions, calculating alternatives, updating judgments when evidence changes and measuring outcomes against the appropriate reference.
 
 ## 2. Functional research scope
 
@@ -60,7 +60,7 @@ Current evidence is bounded to the released components and their respective fixt
 
 NPS是一项以事实观察、规律归纳和计算推演为基础的独立研究。它将传统中国历法、天文与宇宙观中的历史记录、规则及事物之间的关系转化为可计算、可追溯、可检验的模型，以已掌握的信息推演未来可能发生的情况，并为风险识别和策略分析提供参考。
 
-这一理念类似下棋：根据当前局面、行棋规则、对手可能的选择以及已观察到的行为，计算不同路径及其后续影响。它依赖对事实和规律的掌握，而不是预先知道每一步结果。
+这一理念类似下棋：根据当前局面、行棋规则、对手可能的选择以及已观察到的行为，推演不同路径及其后续影响。在明确初始条件与已验证规则的范围内，可计算尚未发生的可能路径，并比较不同发展结果。公开原型已经在历算边界变化、模拟信息状态转换等限定案例中验证了规则驱动的计算能力。世界数据具有多样性，有些结果可直接按规则推导，有些则受信息缺失、多重因素和不确定条件影响，需要按具体领域验证。
 
 ## 二、功能与应用范围
 
