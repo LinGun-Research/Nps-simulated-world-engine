@@ -4,7 +4,7 @@
 
 NPS studies how observed facts, historical records and traditional Chinese calendrical and cosmological knowledge can be represented as explicit computational rules. Its central purpose is to use known information to reason about possible futures: identify regularities, calculate alternative developments, compare likely outcomes and assess risk within defined conditions.
 
-The approach is comparable to chess. A player analyzes the current position, legal moves and possible responses, rather than possessing certain knowledge of the opponent's next move. NPS applies this principle to real-world observations and constructed worlds alike, with predictions and scenarios qualified by their inputs, rules and evidence.
+The approach is comparable to chess. A player uses the current position, legal moves and possible responses to reason about future developments. Given defined initial conditions and validated rules, NPS's rule-based approach supports the calculation of possible future pathways and comparison of alternative outcomes. The released prototypes already demonstrate bounded rule-driven transitions, including calendrical boundary changes and simulated information-state changes. The diversity of world data makes some outcomes directly calculable and others dependent on incomplete observations or uncertain conditions; the evaluation method is matched to the nature of the question.
 
 [Research program / 中文研究总览](docs/research-program.md) · [Validation history](docs/validation.md) · [Temporal evaluation design](docs/temporal-evaluation.md)
 
@@ -31,7 +31,7 @@ The three components are isolated research prototypes. The calendrical timestamp
 
 The [35-case catalog](docs/case-catalog.csv) identifies published test methods and cases. The [reference inventory](docs/reference-inventory.json) indexes the already released fixture arrays, including 60 edition-comparison rows. The [source manifest](SOURCE_MANIFEST.json) records the provenance and SHA-256 identities of the initial source release.
 
-The validation counts above come from documented historical executions. The first calendrical revision's 13/14 result in each mode is retained in the validation history; REV02 corrected the clock-input boundary. These results describe bounded computational and synthetic-fixture tests, not empirical forecast accuracy or a new test run.
+The validation counts above come from documented historical executions. The first calendrical revision's 13/14 result in each mode is retained in the validation history; REV02 corrected the clock-input boundary. These historical results establish reproducible behavior within the tested rules and fixtures, including calendar boundary transitions, revision handling and rejection of invalid requests. Forecast accuracy for observational domains requires separate comparison against independent outcomes. No new execution is claimed.
 
 ## Try locally
 
