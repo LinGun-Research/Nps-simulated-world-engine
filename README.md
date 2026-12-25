@@ -1,4 +1,4 @@
-# NPS | Ancient-World Rules and Evidence Engine
+# NPS | Simulated-World Rules and Evidence Engine
 
 **Independent research project · Open research preview · MIT**
 
