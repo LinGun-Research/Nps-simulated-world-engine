@@ -8,6 +8,10 @@ The approach is comparable to chess. A player uses the current position, legal m
 
 [Research program / 中文研究总览](docs/research-program.md) · [Validation history](docs/validation.md) · [Temporal evaluation design](docs/temporal-evaluation.md) · [Rule inference and validation framework](docs/rule-inference-validation.md)
 
+## Featured research result: Evidence-Aware Rule Inference and Validation Framework
+
+An earlier NPS research framework separates evidence, rule applicability, inference, conflict handling, state candidates and downstream use. The archived October 15, 2026 H003 rule-propagation regression matched 35/35 expected results: 4 successful outcomes, 25 correct refusals and 6 correctly detected conflicts. The corresponding integration-design review recorded 31/31 traceability items. These are separate from the three public-preview components above. The [limited public example](examples/rule_validation_demo.py) reproduces seven selected behaviors using synthetic conditions; its fresh verification matched 7/7. The [validation report](docs/rule-inference-validation.md) gives the historical evidence, commands, scope and limitations. The framework is intended to provide a common verification approach for NPS and other rule-driven research, while each domain retains its own applicability and acceptance criteria.
+
 ## Research and application areas
 
 - **Prediction and simulation:** conditional forecasting, multidimensional scenario analysis, strategy comparison, risk identification, and branching future-timeline analysis.
@@ -32,10 +36,6 @@ The three components are isolated research prototypes. The calendrical timestamp
 The [35-case catalog](docs/case-catalog.csv) identifies published test methods and cases. The [reference inventory](docs/reference-inventory.json) indexes the already released fixture arrays, including 60 edition-comparison rows. The [source manifest](SOURCE_MANIFEST.json) records the provenance and SHA-256 identities of the initial source release.
 
 The validation counts above come from documented historical executions. The first calendrical revision's 13/14 result in each mode is retained in the validation history; REV02 corrected the clock-input boundary. These historical results establish reproducible behavior within the tested rules and fixtures, including calendar boundary transitions, revision handling and rejection of invalid requests. Forecast accuracy for observational domains requires separate comparison against independent outcomes. No new execution is claimed.
-
-### Evidence-Aware Rule Inference and Validation Framework
-
-An earlier NPS research framework separates evidence, rule applicability, inference, conflict handling, state candidates and downstream use. The archived October 15, 2026 H003 rule-propagation regression matched 35/35 expected results: 4 successful outcomes, 25 correct refusals and 6 correctly detected conflicts. The corresponding integration-design review recorded 31/31 traceability items. These are separate from the three public-preview components above. The [limited public example](examples/rule_validation_demo.py) reproduces seven selected behaviors using synthetic conditions; its fresh verification matched 7/7. The [validation report](docs/rule-inference-validation.md) gives the historical evidence, commands, scope and limitations. The framework is intended to provide a common verification approach for NPS and other rule-driven research, while each domain retains its own applicability and acceptance criteria.
 
 ## Try locally
 
