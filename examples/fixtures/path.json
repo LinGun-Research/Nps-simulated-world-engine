@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "initial_state": "BASELINE",
+  "steps": [
+    {"id":"observation-1","evidence_ref":"synthetic:observation-A","relation":"PRESENT","source":"PRESENT","condition":"APPROVED","information":"SUFFICIENT"},
+    {"id":"observation-2","evidence_ref":"synthetic:observation-B","relation":"PRESENT","source":"ABSENT","condition":"APPROVED","information":"SUFFICIENT"},
+    {"id":"observation-3","evidence_ref":"synthetic:observation-C","relation":"PRESENT","source":"PRESENT","condition":"MISSING","information":"SUFFICIENT"},
+    {"id":"not-reached","evidence_ref":"synthetic:observation-D","relation":"PRESENT","source":"PRESENT","condition":"APPROVED","information":"SUFFICIENT"}
+  ]
+}

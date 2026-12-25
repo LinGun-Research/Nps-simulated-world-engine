@@ -1,0 +1,26 @@
+{
+  "schema_version": 1, "scope": "LOCAL_CANDIDATE_ONLY",
+  "initial_state": "BASELINE", "outcome": "BLOCKED",
+  "trace": [
+    {
+      "id": "observation-1", "evidence_ref": "synthetic:observation-A",
+      "inputs": {"relation":"PRESENT","source":"PRESENT","condition":"APPROVED","information":"SUFFICIENT","target":"BASELINE"},
+      "candidate_result": {"result_state":"SUPPORTED","evaluation_result":"TRIGGER","propagation_action":"APPLY_STATE","execution_status":"SUCCESS"},
+      "last_candidate_state": "SUPPORTED"
+    },
+    {
+      "id": "observation-2", "evidence_ref": "synthetic:observation-B",
+      "inputs": {"relation":"PRESENT","source":"ABSENT","condition":"APPROVED","information":"SUFFICIENT","target":"SUPPORTED"},
+      "candidate_result": {"result_state":"SUPPORTED","evaluation_result":"NON_TRIGGER","propagation_action":"PRESERVE_STATE","execution_status":"SUCCESS"},
+      "last_candidate_state": "SUPPORTED"
+    },
+    {
+      "id": "observation-3", "evidence_ref": "synthetic:observation-C",
+      "inputs": {"relation":"PRESENT","source":"PRESENT","condition":"MISSING","information":"SUFFICIENT","target":"SUPPORTED"},
+      "candidate_result": {"result_state":"UNKNOWN","evaluation_result":"UNKNOWN","propagation_action":"STOP_AND_RETURN_UNKNOWN","execution_status":"BLOCKED"},
+      "last_candidate_state": "SUPPORTED"
+    }
+  ],
+  "unvisited_step_ids": ["not-reached"],
+  "final_candidate_state": null, "state_written": false, "external_provenance_verified": false
+}
