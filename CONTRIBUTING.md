@@ -1,10 +1,24 @@
-# Contributing
+# Contributing to NPS
 
-This repository is an open research preview of NPS. Feedback, reproducible bug reports, and bounded example use cases are welcome.
+The easiest contribution is a small public example where a rule behaves differently from what you expected. [Open an issue](https://github.com/LinGun-Research/Nps-simulated-world-engine/issues/new) with a synthetic reproduction. Remove personal data, credentials, private research material and sources you lack permission to share.
 
-1. Use a public issue to report a concrete defect or propose a rule-validation or simulation example. Include the version or commit, Python version, minimal non-sensitive input, expected behavior and actual behavior.
-2. For a pull request, explain the rule or interface changed and add a focused regression test. Keep historical results and their denominators intact.
-3. Run the public checks documented in the README and the validation workflow. Report failed or unrun checks explicitly.
-4. Do not include personal data, credentials, copyrighted source material without permission, or private research archives. Use synthetic or appropriately licensed evidence and clearly distinguish a declared label from verified provenance.
+## Report a rule-path discrepancy
 
-A candidate result is not automatic authorization. Independent validation, actual external use and empirical forecasting must be reported with their real scope, rather than inferred from fixture matches. The maintainer will triage public reports and review changes against these boundaries.
+Start with [crossing.json](examples/fixtures/crossing.json) or a smaller input following the [schema](docs/rule-path-validator.md). Include the following details.
+
+- Commit or version, operating system and Python version
+- Smallest JSON input and exact command
+- Step ID and single field you changed, with its old and new values
+- Expected and actual outcome, first differing step and any unvisited steps
+- Where the expectation came from, such as a written rule or a synthetic test
+
+If a comparison reports `step_visited=no`, inspect the earlier stop first. A matching regression fixture can describe a blocked path. Please include the outcome even when the command exits successfully.
+
+## Review a change
+
+1. Describe the behavior before and after the change. State whether it affects the schema, evidence requirements, stopping order or only presentation.
+2. Include a minimal example and a counterexample. For a bug fix, show a regression test that distinguishes the two versions. Keep historical results and their original test counts intact.
+3. Run the [public checks](README.md#inspect-a-trace-or-check-for-a-regression) and report failed or unrun checks. The [workflow](.github/workflows/public-validation.yml) also checks the separate prototypes on Python 3.10 and 3.12.
+4. For changes to historical data or arithmetic, identify the edition, units, applicable date range, reference origin and redistribution permissions. Describe which fields remain unverified.
+
+The maintainer checks whether the example reproduces, the change preserves unrelated cases and the documentation states the evidence limits. A synthetic trace can demonstrate a rule. Independent observations are needed to assess a real-world forecast.

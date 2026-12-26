@@ -1,5 +1,7 @@
 # NPS Research Program | NPS研究总览
 
+**Start with a reproducible scenario.** [Compare three versions of a ferry crossing](../README.md#try-a-four-step-river-crossing) with one changed condition, or [bring your own JSON path](rule-path-validator.md). The [comparison tests](../tests/test_compare_conditions.py) include a case where an earlier conflict prevents the changed step from being reached.
+
 ## 1. Research purpose
 
 NPS is an independent research project centered on observation, regularity and computational inference. It investigates how historical observations, traditional Chinese calendrical and cosmological rules, and explicit relationships can be translated into auditable computation, then used to analyze possible developments and risks.
@@ -41,7 +43,7 @@ These layers describe the broader design. The released prototypes are separate c
 
 ## 4. Evidence and evaluation
 
-The public MIT preview contains three historically exercised Python prototypes, associated tests, selected reference vectors and source digests. Historical validation records show 9/9 composition tests, 12/12 lifecycle cases, and 14/14 calendrical REV02 tests in each normal and optimized mode. The first calendrical failure remains documented.
+Alongside the [rule-path evaluator](../rule_validation.py), the public MIT preview contains three historically exercised Python prototypes, associated tests, selected reference vectors and source digests. Historical validation records show 9/9 composition tests, 12/12 lifecycle cases, and 14/14 calendrical REV02 tests in each normal and optimized mode. The first calendrical failure remains documented.
 
 - [Validation history](validation.md)
 - [35-case catalog](case-catalog.csv)
@@ -55,6 +57,26 @@ Current evidence is bounded to the released components and their respective fixt
 ---
 
 # 中文研究总览
+
+### 先复现一次条件推演
+
+一支商队计划渡河赶集。只改变第三步的渡口通行条件，看看第四步是否还会执行。在完整仓库根目录下运行以下命令，需要 Python 3.10 或更高版本。
+
+```sh
+python3 -B -m examples.compare_conditions examples/fixtures/crossing.json ferry-clearance
+```
+
+| 通行条件 | 结果 | 已计算步数 | 最终候选 |
+| --- | --- | --- | --- |
+| 已批准 | COMPLETE | 4/4 | SUPPORTED |
+| 缺少条件 | BLOCKED | 3/4 | 无 |
+| 记录冲突 | CONFLICT | 3/4 | 无 |
+
+第二步没有绕行报告，按规则保留原路线。第三步若缺少必要条件或出现冲突，推演就会停止。先前的路线仍可在轨迹中查看，系统不会据此认定商队已经到达集市。若输出中的 `step_visited` 为 `no`，说明路径更早就停止了，不能把结果归因于渡口条件。
+
+可替换[合成输入](../examples/fixtures/crossing.json)和步骤 ID 来比较自己的路径。[接口说明](rule-path-validator.md)列出了允许的字段、返回值与退出码。[回归测试](../tests/test_compare_conditions.py)可核对上述三种结果和更早停止的情形。
+
+[另一组回归样例](../examples/fixtures/path.expected.json)会同时得到 `MATCH` 和 `BLOCKED`。前者表示实际输出符合预期，后者表示路径按规则停止。调用方要分别检查两项，避免把测试通过当成行动许可。
 
 ## 一、研究定位
 
@@ -82,6 +104,6 @@ NPS将研究分为来源与观察、时间与空间基准、规则表示、计�
 
 ## 四、公开成果与验证
 
-本次MIT开放预览包含三个独立原型：组合计算引擎、信息生命周期模拟系统、传统天文历算模块。已有历史测试记录分别为9/9、12/12以及历算REV02普通与优化模式各14/14；首轮失败保留。公开的[35项测试目录](case-catalog.csv)、[参考数据索引](reference-inventory.json)和[源件摘要](../SOURCE_MANIFEST.json)支持复查具体证据，而不以工程案例数量替代现实预测准确率。
+除[规则路径校验器](../rule_validation.py)外，MIT 开放预览还提供组合计算引擎、信息生命周期模拟系统和传统天文历算三个独立原型。已有历史测试记录分别为9/9、12/12以及历算REV02普通与优化模式各14/14；首轮失败保留。[历史 H003 的 35 个规则案例](rule-inference-validation.md)与上述三个公开原型合计的 35 项分别计量。公开的[35项测试目录](case-catalog.csv)、[参考数据索引](reference-inventory.json)和[源件摘要](../SOURCE_MANIFEST.json)支持复查具体证据，而不以工程案例数量替代现实预测准确率。
 
 具体评估遵循[时间隔离与独立验证方案](temporal-evaluation.md)，区分当前公开代码已覆盖的功能、待验证能力和各自适用范围。完整研究资料由所有者独立保管，公开范围遵循原件权利和授权。

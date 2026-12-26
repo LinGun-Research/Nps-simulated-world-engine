@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "initial_state": "BASELINE",
+  "steps": [
+    {
+      "id": "chart-route",
+      "evidence_ref": "synthetic:river-map",
+      "relation": "PRESENT",
+      "source": "PRESENT",
+      "condition": "APPROVED",
+      "information": "SUFFICIENT"
+    },
+    {
+      "id": "check-detour",
+      "evidence_ref": "synthetic:no-detour-report",
+      "relation": "PRESENT",
+      "source": "ABSENT",
+      "condition": "APPROVED",
+      "information": "SUFFICIENT"
+    },
+    {
+      "id": "ferry-clearance",
+      "evidence_ref": "synthetic:ferry-register",
+      "relation": "PRESENT",
+      "source": "PRESENT",
+      "condition": "MISSING",
+      "information": "SUFFICIENT"
+    },
+    {
+      "id": "enter-market",
+      "evidence_ref": "synthetic:market-schedule",
+      "relation": "PRESENT",
+      "source": "PRESENT",
+      "condition": "APPROVED",
+      "information": "SUFFICIENT"
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add a river-crossing example and a reusable comparison command for varying one step's condition in a JSON path.
+- Cover three outcomes, earlier stops, missing evidence and invalid input with six regression tests. The command uses the existing schema and evaluator.
+- Document the distinction between an expected refusal and a completed path in the quick start and bilingual research guide.
+
 ## v0.1.0 — open research preview (2026-12-25)
 
 - Initial public preview includes the isolated composition, information-lifecycle and calendrical prototypes, their test drivers and selected public reference fixtures.

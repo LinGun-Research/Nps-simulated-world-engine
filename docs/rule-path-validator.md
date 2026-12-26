@@ -4,7 +4,7 @@ This small standard-library tool exposes the released evidence-aware rule behavi
 
 ## Run a complete example
 
-From the checkout root:
+Use Python 3.10 or later from the full checkout root. Keep [the evaluator](../rule_validation.py) and [its rule definitions](../examples/rule_validation_demo.py) together.
 
 ```sh
 python3 -B rule_validation.py examples/fixtures/path.json --expected examples/fixtures/path.expected.json
@@ -13,6 +13,31 @@ python3 -B rule_validation.py examples/fixtures/path.json --expected examples/fi
 Input: a starting candidate state and an ordered list of four proposed rule steps. The fixture uses generic synthetic evidence labels. The first step triggers SUPPORTED, the second preserves that candidate because the source is absent, and the third stops because a condition is missing. The fourth is not visited.
 
 Output: JSON containing a trace of inputs and candidate results, the outcome BLOCKED, an unset final candidate, a list of unvisited steps, and comparison MATCH. MATCH means only that the actual output exactly matches the supplied expected JSON. It does not mean the blocked path was authorized, nor that the expectation is independent or the evidence valid in the external world.
+
+## Compare a single condition
+
+Run this example from the same directory.
+
+```sh
+python3 -B -m examples.compare_conditions examples/fixtures/crossing.json ferry-clearance
+```
+
+The [comparison helper](../examples/compare_conditions.py) accepts any valid path and one existing step ID. It validates the original path first, then evaluates three alternatives for that step's `condition`. These are the fixed alternatives `APPROVED`, `MISSING` and `CONFLICT`. If the original uses `UNKNOWN`, inspect that baseline separately with `rule_validation.py`.
+
+For a narrative editor, `step_visited` helps distinguish a choice that made a difference from a scene the story never reached. In [the crossing example](../examples/fixtures/crossing.json), replace the first step's `relation` with `CONFLICT` in memory. Every path now stops at the map check, before the ferry decision.
+
+```python
+from examples.compare_conditions import compare_conditions
+from rule_validation import read_json
+
+route = read_json("examples/fixtures/crossing.json")
+route["steps"][0]["relation"] = "CONFLICT"
+rows = compare_conditions(route, "ferry-clearance")
+for row in rows:
+    print(row["condition"], row["step_visited"], row["outcome"])
+```
+
+All three rows report `False` and `CONFLICT`. The input remains unchanged by the helper. A nonexistent ID or malformed input raises `ValueError` in the comparison API. The comparison command returns 2 on invalid input and 0 when the comparison completes. For a full step trace, run the original validator on the desired input.
 
 ## Input contract
 
@@ -31,7 +56,7 @@ The input is a UTF-8 JSON object with exactly these keys:
 | condition | APPROVED, MISSING, UNKNOWN, CONFLICT |
 | information | SUFFICIENT, INSUFFICIENT, UNKNOWN |
 
-Files are limited to 256 KiB. Malformed JSON, duplicate keys, invalid field values, duplicated IDs or an invalid schema are rejected before evaluation. A null evidence reference is a valid input expressing missing evidence; it stops the path. Evidence labels are not authenticated and must not be treated as proof of authority or source fidelity.
+Files are limited to 256 KiB. Malformed JSON, duplicate keys, invalid field values, duplicated IDs or an invalid schema are rejected before evaluation. A null evidence reference stops the path with BLOCKED even if that step declares a conflict. By contrast, a labeled observation that explicitly reports an absent source (`source="ABSENT"`) can preserve the previous state when the other inputs are sufficient and approved. Evidence labels are not authenticated and must not be treated as proof of authority or source fidelity.
 
 Valid steps are evaluated in order. A non-conflicting, sufficient and approved step with a present source and relation yields a SUPPORTED candidate; an absent source or relation preserves the previous candidate. Missing or unknown evidence/conditions stop with BLOCKED; an explicit conflict takes priority over an unknown status when the evidence reference exists. Evaluation stops at the first non-success, with no final candidate. All earlier states remain trace-only candidates. The result never writes durable state.
 
@@ -47,7 +72,7 @@ assert actual["outcome"] == "BLOCKED"
 assert actual["state_written"] is False
 ```
 
-CLI exit codes: 0 indicates an evaluation was produced (and if requested, comparison matched), 1 indicates an expectation mismatch, and 2 indicates invalid input. Inspect `evaluation.outcome` before any downstream use. A successful comparison can describe a refusal or conflict, not an executable decision.
+For the original validator CLI, exit code 0 indicates an evaluation was produced (and if requested, comparison matched), 1 indicates an expectation mismatch, and 2 indicates invalid input. Inspect `evaluation.outcome` before any downstream use. A successful comparison can describe a refusal or conflict, not an executable decision.
 
 ## Verification and limitation
 

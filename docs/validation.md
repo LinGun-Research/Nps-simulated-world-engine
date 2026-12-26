@@ -1,5 +1,26 @@
 # Validation history
 
+## Reproduce the public checks
+
+[Commands in the README](../README.md#try-a-four-step-river-crossing) · [Workflow definition](../.github/workflows/public-validation.yml) · [Live results by commit](https://github.com/LinGun-Research/Nps-simulated-world-engine/actions/workflows/public-validation.yml)
+
+### 2026-12-26 · Scenario comparison
+
+Local verification used Python 3.14.7 on macOS and only the public checkout. The [six comparison tests](../tests/test_compare_conditions.py) and [14 validator tests](../tests/test_rule_validation.py) passed in one discovery run. The comparison tests check a changed condition, a prior stop, a missing evidence reference, invalid inputs, reuse with another path and the documented command.
+
+| Check | Observed result |
+| --- | --- |
+| River crossing at `ferry-clearance` | APPROVED → COMPLETE, MISSING → BLOCKED, CONFLICT → CONFLICT |
+| Original crossing trace | Stops at step 3, skips `enter-market`, leaves the final candidate unset |
+| Separate `path.expected.json` comparison | MATCH with a BLOCKED outcome |
+| Rule demonstration | 7/7 |
+| Composition and information lifecycle | 9/9 and 12/12 |
+| Calendrical REV02 | 14/14 in each mode on the same vectors |
+
+All commands exited 0. This local record is separate from Actions. The [previous CI run](https://github.com/LinGun-Research/Nps-simulated-world-engine/actions/runs/51788418896) predates the new comparison tests. The existing workflow discovers new tests under `tests/` on pushes to main and pull requests targeting main.
+
+The [35 entries in the public catalog](case-catalog.csv) are the 9 composition, 12 lifecycle and 14 calendar cases. The [35 historical H003 cases](rule-inference-validation.md) have separate inputs and a separate scope. Neither count measures adoption or forecast accuracy.
+
 ## Composition prototype
 2026-10-23 historical local record: 9/9 unittest cases passed on Python 3.14.7, exit 0; success produced normalized text and one consumer call. Rejections covered missing source, malformed payload, version mismatch, empty text, direct consumer bypass, integrity mismatch and non-synthetic evidence. Repeatability was tested. The engine and test source hashes in this preview match the recorded hashes. The original README digest differs from the historical receipt; that README is deliberately not imported. The current preview README is new documentation.
 
@@ -9,7 +30,7 @@ Historical isolated record: 12/12 cases passed, exit 0, POC_PASS_WITH_SCOPE. The
 ## Calendrical candidate
 Historical 2026-12-17 record, Python 3.14.7: first executed revision 13/14 in each normal and optimized mode; REV02 14/14 in each mode, exit 0, candidate/test/reference hashes match the recorded REV02 identifiers. Revision rejected 24:00:00 rather than silently advancing the date. These are bounded checks against arithmetic and independently supplied fixtures; not independently measured physical precision, true historical calendar reconstruction, or formal professional acceptance. The archived first failures are retained at source and not rewritten.
 
-## Current checkout
+## 2026-12-25 · Earlier public checkout
 The initial staging did not rerun the original tests. On 2026-12-25 the public checkout was replayed locally under Python 3.12.16, without executing the private archive:
 
 | Public check | Local result |
