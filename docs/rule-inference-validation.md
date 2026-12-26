@@ -2,6 +2,10 @@
 
 **证据驱动的规则推演与验证框架 · Historical research results and public reproducibility example · 2026-12-25**
 
+**Public replay.** [Compare ten synthetic inputs](public-rule-cases.md) with [observed outputs](replays/public-rules.json). Seven reuse this page's demonstration and three add controls. The private H003 cases remain available here only as a historical summary. The [35-case public catalog](case-catalog.csv) covers other software.
+
+可复跑的十项合成判定包括原有七项公开演示与三项新增对照。H003 的 35 项沿用历史记录，另一个公开 35 项目录属于其他原型。下文日期和摘要保留原核对时点。
+
 ## Purpose
 
 This NPS framework separates observed or defined facts, rule applicability, deterministic inference, conflict resolution, world-state candidates and narrative design. It evaluates whether the available information is sufficient to derive a result under specified rules, whether competing evidence requires arbitration, and whether the proposed result can be passed onward without silently changing authoritative state.

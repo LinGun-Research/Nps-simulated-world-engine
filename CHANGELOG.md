@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Link each public capability to its tests, data sources and evidence limits in a bilingual guide.
+- Add ten single-step comparisons and four midnight checks with machine-readable inputs, expected values, captured results and regression tests.
+- Map 13 calendar reference arrays to their consuming tests and document a two-edition transcription example.
+- Outline a future site-specific comparison of star visibility and cloud cover. No observations have been collected for this study.
+
 - Add a river-crossing example and a reusable comparison command for varying one step's condition in a JSON path.
 - Cover three outcomes, earlier stops, missing evidence and invalid input with six regression tests. The command uses the existing schema and evaluator.
 - Document the distinction between an expected refusal and a completed path in the quick start and bilingual research guide.

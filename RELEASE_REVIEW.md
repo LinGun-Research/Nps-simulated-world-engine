@@ -9,3 +9,7 @@ Historical isolated results are not current production acceptance, predictive ca
 ## 2026-12-25 public preview additions
 
 The later owner-approved limited disclosure includes the rule-validation report and synthetic seven-behavior demonstration. The public preview also adds a standalone JSON path validator, synthetic input/expected fixtures, public tests, CI configuration and usage/contribution documentation. The original private source and archive are not published. The new code establishes candidate-only behavior within its enumerated rule states, not proof of external evidence, independent use, or full-system readiness.
+
+## 2026-12-26 public evidence update
+
+The rule replay uses the existing public demonstration and three synthetic controls. The calendar replay uses the released REV02 program and reference file. Both reports contain public inputs, outputs and file digests. The [evidence map](docs/evidence-map.md) separates these examples from historical records and future studies. This update publishes no private case IDs, domain bindings, new observations or original archival files.

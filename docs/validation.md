@@ -4,6 +4,22 @@
 
 [Commands in the README](../README.md#try-a-four-step-river-crossing) · [Workflow definition](../.github/workflows/public-validation.yml) · [Live results by commit](https://github.com/LinGun-Research/Nps-simulated-world-engine/actions/workflows/public-validation.yml)
 
+### 2026-12-26 · Public case replay and source checks
+
+Local runs on macOS used Python 3.12.14 and 3.14.7 in a clean copy of the public files. Both versions reproduced the saved rule and calendar JSON byte for byte. The [workflow](../.github/workflows/public-validation.yml) also discovers the new tests under `tests/`. Use the Actions link above to check hosted results for the specific commit.
+
+| Public check | Result on each local version | How to inspect |
+| --- | --- | --- |
+| Single-step rule comparisons | 10/10 matched, including six refusals and two conflicts | [Input CSV](../examples/fixtures/public_rules.csv) · [Output JSON](replays/public-rules.json) |
+| REV02 midnight controls | 4/4 matched, including one expected clock error | [Manual calculation](calendar-boundary.md) · [Output JSON](replays/calendar-boundary.json) |
+| Reference inventory | 13 groups mapped to 12 consuming test methods | [Trace one record](reference-sources.md) |
+| Tests discovered under `tests/` | 31/31, including 5 rule replay, 3 midnight and 3 inventory tests added here | [Test files](../tests/) |
+| Earlier checks | Demo 7/7, composition 9/9, lifecycle 12/12, calendar 14/14 per mode | [Commands](../README.md#run-the-other-public-checks) |
+
+The new checks include deliberately changing an expected action in a temporary copy of the CSV. The runner identified only DEMO-01 and returned 1. Separate calendar tests detected both silent rollover and a rejection for the wrong reason. These negative controls exercise the comparison itself.
+
+The figures overlap. Seven rows reuse the original demo, the calendar example shares REV02 inputs with the existing suite, and the discovery run checks both reports. The [public catalog](case-catalog.csv) still contains 35 cases. No private H003 cases ran.
+
 ### 2026-12-26 · Scenario comparison
 
 Local verification used Python 3.14.7 on macOS and only the public checkout. The [six comparison tests](../tests/test_compare_conditions.py) and [14 validator tests](../tests/test_rule_validation.py) passed in one discovery run. The comparison tests check a changed condition, a prior stop, a missing evidence reference, invalid inputs, reuse with another path and the documented command.

@@ -2,6 +2,8 @@
 
 **Start with a reproducible scenario.** [Compare three versions of a ferry crossing](../README.md#try-a-four-step-river-crossing) with one changed condition, or [bring your own JSON path](rule-path-validator.md). The [comparison tests](../tests/test_compare_conditions.py) include a case where an earlier conflict prevents the changed step from being reached.
 
+[See the evidence for each capability](evidence-map.md) · [Replay ten rule decisions](public-rule-cases.md) · [Check midnight by hand](calendar-boundary.md)
+
 ## 1. Research purpose
 
 NPS is an independent research project centered on observation, regularity and computational inference. It investigates how historical observations, traditional Chinese calendrical and cosmological rules, and explicit relationships can be translated into auditable computation, then used to analyze possible developments and risks.
@@ -15,6 +17,8 @@ The project is designed for functions including, but not limited to, conditional
 A useful analogy is chess: possible continuations of a position depend on its observed state, legal moves, the choices available to both players and evidence about their likely responses. By calculating branches and evaluating alternatives, a player can prepare for what may happen without knowing every future move. The same general approach can be applied to a constructed world with explicit rules and initial conditions, where different decisions lead to different possible timelines.
 
 ### Application domains
+
+These are research directions. The first planned empirical question concerns [evening star visibility and next-day cloud cover](temporal-evaluation.md#3-first-planned-study). It has no measured result yet.
 
 | Domain | Intended research uses |
 |---|---|
@@ -39,7 +43,7 @@ The research separates the following layers so that evidence, calculations and d
 | Information lifecycle | Preserve revisions, prior observations, access rules, disclosure and replay | Separate in-memory simulator and 12 historical cases |
 | Scenario and outcome evaluation | Compare conditional predictions with independent outcomes and ordinary baselines | Proposed temporal evaluation protocol; empirical qualification pending |
 
-These layers describe the broader design. The released prototypes are separate components, not a claim of full operational integration.
+These layers organize the current research questions. The [earlier H003 design](rule-inference-validation.md#purpose) grouped responsibilities differently, including a narrative layer. The [connection diagram](evidence-map.md#what-connects-today) shows the actual calls in the public preview.
 
 ## 4. Evidence and evaluation
 
@@ -47,7 +51,7 @@ Alongside the [rule-path evaluator](../rule_validation.py), the public MIT previ
 
 - [Validation history](validation.md)
 - [35-case catalog](case-catalog.csv)
-- [Reference inventory](reference-inventory.json)
+- [Trace a calendar reference through the tests](reference-sources.md) · [Machine-readable inventory](reference-inventory.json)
 - [Source manifest](../SOURCE_MANIFEST.json)
 
 The [temporal evaluation protocol](temporal-evaluation.md) describes separating information available at a defined time from outcomes revealed later. Independent reference data, frozen expectations, counterexamples, suitable baselines and explicit uncertainty are central to evaluation. Arithmetic correctness, fidelity to a historical source, empirical prediction performance and operational consumption are distinct questions.
@@ -57,6 +61,8 @@ Current evidence is bounded to the released components and their respective fixt
 ---
 
 # 中文研究总览
+
+[能力与证据对照](evidence-map.md) · [复核十项规则判定](public-rule-cases.md) · [手算零点换日](calendar-boundary.md) · [追溯历算参考数据](reference-sources.md)
 
 ### 先复现一次条件推演
 
@@ -86,6 +92,8 @@ NPS是一项以事实观察、规律归纳和计算推演为基础的独立研�
 
 ## 二、功能与应用范围
 
+以下领域按研究方向列示。首个拟开展的现实评估聚焦[夜间可见星数与次日正午云量](temporal-evaluation.md#3-first-planned-study)，尚无实测预测结果。
+
 NPS的研究功能包括但不限于条件性预测、多维度推演、规则计算、策略分析、风险识别、历史对照及证据化信息管理。未来推演不限于现实世界，也可用于依据设定规则运行的虚构世界。
 
 | 应用领域 | 研究内容 |
@@ -100,10 +108,10 @@ NPS的研究功能包括但不限于条件性预测、多维度推演、规则�
 
 ## 三、研究结构
 
-NPS将研究分为来源与观察、时间与空间基准、规则表示、计算组合、信息生命周期、场景推演与结果评价六个层次。各层分别记录输入、约束、版本、结果和接收证据，避免把传统规则复现、计算准确性和现实作用混为一谈。
+NPS将研究分为来源与观察、时间与空间基准、规则表示、计算组合、信息生命周期、场景推演与结果评价六个层次。各层应分别记录输入、约束、版本、结果和接收证据。[早期 H003 设计](rule-inference-validation.md#purpose)按另一组职责分层，包含叙事设计。当前公开代码的连接情况见[组件图](evidence-map.md#what-connects-today)。
 
 ## 四、公开成果与验证
 
 除[规则路径校验器](../rule_validation.py)外，MIT 开放预览还提供组合计算引擎、信息生命周期模拟系统和传统天文历算三个独立原型。已有历史测试记录分别为9/9、12/12以及历算REV02普通与优化模式各14/14；首轮失败保留。[历史 H003 的 35 个规则案例](rule-inference-validation.md)与上述三个公开原型合计的 35 项分别计量。公开的[35项测试目录](case-catalog.csv)、[参考数据索引](reference-inventory.json)和[源件摘要](../SOURCE_MANIFEST.json)支持复查具体证据，而不以工程案例数量替代现实预测准确率。
 
-具体评估遵循[时间隔离与独立验证方案](temporal-evaluation.md)，区分当前公开代码已覆盖的功能、待验证能力和各自适用范围。完整研究资料由所有者独立保管，公开范围遵循原件权利和授权。
+拟议的[时间隔离与独立验证方案](temporal-evaluation.md)将用于后续研究，区分当前公开代码已覆盖的功能、待验证能力和各自适用范围。完整研究资料由所有者独立保管，公开范围遵循原件权利和授权。

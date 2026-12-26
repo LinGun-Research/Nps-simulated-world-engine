@@ -31,11 +31,29 @@ The following is an illustrative data contract, not a record of a real event:
 
 If an outcome is already encoded in a pretrained language model's knowledge, time-gating its tools alone does not establish a blind prediction. A prospective observation/outcome, or a suitable independently established training cutoff, is a stronger control.
 
-## 3. Example of a bounded research question
+## 3. First planned study
 
-A traditional observation rule might associate visible stars on a particular evening with clear conditions the following day. Define the observing site, season, fixed observation time, measured cloud cover and next-day outcome. Compare a rule to climatological prevalence and simple persistence, and document false positives, cloud cover and precipitation separately. This illustrates a conditional signal and a testable hypothesis, not a measured NPS weather result.
+**Planning only.** No site, evaluation window or outcome dataset has been selected. Data collection and forecasting have not started. The choices below are draft definitions for a later study. Freeze them before observing the evaluation period.
 
-For a categorical forecast, report raw counts, coverage, error among accepted cases, and acceptance outside the valid domain when labels permit. For a probability forecast use a stated scoring rule (e.g. Brier score). Report both prediction and abstention. A rule that abstains on everything cannot demonstrate accepted-case accuracy.
+**Question.** At one fixed site and season, does a rule based on evening star visibility predict clear sky at noon the next day more accurately than both local climatology and persistence?
+
+| Decision | Proposed definition | What to fix before launch |
+| --- | --- | --- |
+| Input | At 21:00 local time count visible stars in a predefined field. Record obscuration and observing conditions. | Site, timezone, season, field, instrument, detection threshold and quality exclusions including moonlight and local lighting |
+| Prediction | Predict clear if the count reaches the frozen threshold. Otherwise predict non-clear. Abstain on unusable observations. | Threshold chosen on earlier data only, missing-input policy and cutoff for publishing a dated prediction |
+| Outcome | Next local noon at the same site, clear if independently recorded total cloud cover is at most 2 oktas out of 8 | Station ID, recording method, release time, timezone, data version, quality flags and missing-label policy |
+| Comparisons | Seasonal majority class from prior years and the current day's observed noon class | Reference years, tie rule and confirmation that both baseline inputs were available by the cutoff |
+| Decision | Lower paired classification error than **both** baselines on the same dates | Sample size, fixed stop date, minimum coverage and uncertainty method accounting for consecutive days |
+
+Archive the prediction, baselines, rule version and available inputs before the next noon. Withhold the outcome from rule adjustment. Publish eligible dates, missing outcomes, abstentions, paired counts, coverage, false positives and false negatives. Report how often each baseline can be scored outside the paired set.
+
+For each baseline, compute the rule's error rate minus the baseline error rate. Report uncertainty intervals for both differences under the frozen analysis plan. A nonnegative difference against either baseline fails the improvement criterion. If coverage is too low or an interval includes zero, the study cannot establish improvement. Restrict any conclusion to the chosen site, season and target. Precipitation, climate trends and disasters need separate questions.
+
+### 后续研究计划
+
+拟在单一地点和季节，检验夜间可见星数能否改善次日正午晴空判断。草案以当地 21 时的观测为输入，次日正午由独立记录给出总云量，暂以不超过 2/8 为晴空。使用往年同期多数类别及当天正午天气作为两项基线。先确定地点、观测质量要求、阈值、样本量、最低覆盖率和评估方法，再开始记录。每次在结果公开前固定预测和基线。
+
+在同一组可评日期上分别比较误判率，报告漏报、误报、弃答、结果缺失和不确定性。任一基线未被超过，改善条件即未满足。覆盖不足或差值区间包含零时，无法确认改善。尚未确定站点、日期或数据集，未采集数据或发出预测。
 
 ## 4. External method comparison
 

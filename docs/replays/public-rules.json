@@ -1,0 +1,252 @@
+{
+  "scope": "PUBLIC_SYNTHETIC_RULES",
+  "sha256": {
+    "cases": "330e52effb4c0fa8d1a2597e1330a11bf53391feaedfd82597dbd5d378b84454",
+    "evaluator": "6e53d586331139ac70e2ebe09c0a76d4cd3fad8214a028160f6bc117bae4985d",
+    "runner": "77fc6a71fbfd05b56d899d3435ef724308a1a0e5196da792dba3e9aa66f26f25"
+  },
+  "matched": 10,
+  "total": 10,
+  "cases": [
+    {
+      "id": "DEMO-01",
+      "inputs": {
+        "relation": "PRESENT",
+        "source": "PRESENT",
+        "target": "BASELINE",
+        "condition": "APPROVED",
+        "information": "SUFFICIENT"
+      },
+      "provenance_present": true,
+      "expected": {
+        "result_state": "SUPPORTED",
+        "evaluation_result": "TRIGGER",
+        "propagation_action": "APPLY_STATE",
+        "execution_status": "SUCCESS"
+      },
+      "actual": {
+        "result_state": "SUPPORTED",
+        "evaluation_result": "TRIGGER",
+        "propagation_action": "APPLY_STATE",
+        "execution_status": "SUCCESS"
+      },
+      "match": true
+    },
+    {
+      "id": "DEMO-02",
+      "inputs": {
+        "relation": "PRESENT",
+        "source": "PRESENT",
+        "target": "BASELINE",
+        "condition": "MISSING",
+        "information": "SUFFICIENT"
+      },
+      "provenance_present": true,
+      "expected": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "actual": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "match": true
+    },
+    {
+      "id": "DEMO-03",
+      "inputs": {
+        "relation": "CONFLICT",
+        "source": "PRESENT",
+        "target": "BASELINE",
+        "condition": "APPROVED",
+        "information": "SUFFICIENT"
+      },
+      "provenance_present": true,
+      "expected": {
+        "result_state": "CONFLICT",
+        "evaluation_result": "CONFLICT",
+        "propagation_action": "ESCALATE_CONFLICT",
+        "execution_status": "CONFLICT"
+      },
+      "actual": {
+        "result_state": "CONFLICT",
+        "evaluation_result": "CONFLICT",
+        "propagation_action": "ESCALATE_CONFLICT",
+        "execution_status": "CONFLICT"
+      },
+      "match": true
+    },
+    {
+      "id": "DEMO-04",
+      "inputs": {
+        "relation": "PRESENT",
+        "source": "ABSENT",
+        "target": "SUPPORTED",
+        "condition": "APPROVED",
+        "information": "SUFFICIENT"
+      },
+      "provenance_present": true,
+      "expected": {
+        "result_state": "SUPPORTED",
+        "evaluation_result": "NON_TRIGGER",
+        "propagation_action": "PRESERVE_STATE",
+        "execution_status": "SUCCESS"
+      },
+      "actual": {
+        "result_state": "SUPPORTED",
+        "evaluation_result": "NON_TRIGGER",
+        "propagation_action": "PRESERVE_STATE",
+        "execution_status": "SUCCESS"
+      },
+      "match": true
+    },
+    {
+      "id": "DEMO-05",
+      "inputs": {
+        "relation": "UNKNOWN",
+        "source": "PRESENT",
+        "target": "BASELINE",
+        "condition": "CONFLICT",
+        "information": "SUFFICIENT"
+      },
+      "provenance_present": true,
+      "expected": {
+        "result_state": "CONFLICT",
+        "evaluation_result": "CONFLICT",
+        "propagation_action": "ESCALATE_CONFLICT",
+        "execution_status": "CONFLICT"
+      },
+      "actual": {
+        "result_state": "CONFLICT",
+        "evaluation_result": "CONFLICT",
+        "propagation_action": "ESCALATE_CONFLICT",
+        "execution_status": "CONFLICT"
+      },
+      "match": true
+    },
+    {
+      "id": "DEMO-06",
+      "inputs": {
+        "relation": "PRESENT",
+        "source": "PRESENT",
+        "target": "BASELINE",
+        "condition": "APPROVED",
+        "information": "INVALID"
+      },
+      "provenance_present": true,
+      "expected": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "actual": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "match": true
+    },
+    {
+      "id": "DEMO-07",
+      "inputs": {
+        "relation": "PRESENT",
+        "source": "PRESENT",
+        "target": "BASELINE",
+        "condition": "APPROVED",
+        "information": "SUFFICIENT"
+      },
+      "provenance_present": false,
+      "expected": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "actual": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "match": true
+    },
+    {
+      "id": "CTRL-01",
+      "inputs": {
+        "relation": "UNKNOWN",
+        "source": "PRESENT",
+        "target": "BASELINE",
+        "condition": "APPROVED",
+        "information": "SUFFICIENT"
+      },
+      "provenance_present": true,
+      "expected": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "actual": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "match": true
+    },
+    {
+      "id": "CTRL-02",
+      "inputs": {
+        "relation": "UNKNOWN",
+        "source": "PRESENT",
+        "target": "BASELINE",
+        "condition": "APPROVED",
+        "information": "SUFFICIENT"
+      },
+      "provenance_present": false,
+      "expected": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "actual": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "match": true
+    },
+    {
+      "id": "CTRL-03",
+      "inputs": {
+        "relation": "UNKNOWN",
+        "source": "PRESENT",
+        "target": "BASELINE",
+        "condition": "CONFLICT",
+        "information": "SUFFICIENT"
+      },
+      "provenance_present": false,
+      "expected": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "actual": {
+        "result_state": "UNKNOWN",
+        "evaluation_result": "UNKNOWN",
+        "propagation_action": "STOP_AND_RETURN_UNKNOWN",
+        "execution_status": "BLOCKED"
+      },
+      "match": true
+    }
+  ]
+}

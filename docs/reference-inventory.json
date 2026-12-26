@@ -1,6 +1,24 @@
 {
-  "purpose": "Read-only inventory of already released fixture arrays; not collected weather data or newly run results.",
+  "purpose": "Index of released reference arrays used by the REV02 tests. The fixture describes expectations prepared independently of the candidate. These are not empirical observations or run results.",
   "source": "calendrical/03_reference/d_calendar_vectors.json",
+  "source_sha256": "bbab1974ea445bc5bf598ba8b87e41cf98c9d6c5c923d7fa411da52cf3158c74",
+  "identity": "NPS-XUANXUE-ENGINE-REMEDIATION-001/D/WP04–06/reference-r1",
+  "candidate": {
+    "file": "calendrical/02_candidate/d_calendar_candidate_rev02.py",
+    "sha256": "a446cb59553d71aff5617b256ad053e3cb8594d9b1c1b5e8fb66ea88c0f9cb21"
+  },
+  "suite": {
+    "file": "calendrical/04_tests/test_d_calendar_candidate_rev02.py",
+    "sha256": "1a76bc5b2240cb7a1e6b90f9939a54b0abf332f8b3f4c01fa270ff5c5d97fe5d"
+  },
+  "rights": "See LICENSE and RELEASE_REVIEW.md. MIT covers released software and original documentation within the maintainer's rights. Historical and third-party material retains its own rights.",
+  "provenance": {
+    "T01": "4ca14fc6dd389bf13897e7f47399e729287e672281eacec1df2446af7eb051ce",
+    "T06": "67b39a24ce6069c64f5559ecbfd67b6bc40b2164b6c33c27e72317e73ef1cc03",
+    "M01": "d3ad6c37641f160e4cd21f4f40ae9601a3cac36064e2b7b4d4a1fb3cd8cc6675",
+    "L1": "58b533de1158c0a131964a2b91638d00469e7352f5d694ed858d5ff9b7aee66b, L4647。此为录文，不是原叶",
+    "L2": "5b94047af3f0e5cd60499b6d6fa1a08f48634e053b527f0af8bb694e511292ef, L65–183及L231–247。此为录文，不是原叶。"
+  },
   "counts": {
     "wp04": {
       "mean_moon_angle_vectors": 6,
@@ -22,9 +40,129 @@
       "cyclic_shift_vectors": 4
     }
   },
+  "groups": {
+    "mean_moon_angle_vectors": {
+      "pointer": "/wp04/moon_mean_j2000_days_degrees",
+      "kind": "legacy arithmetic",
+      "check": "LEGACY_AFFINE_J2000_DAY uses day offsets from JD 2451545. Compare (218.32 + 13.176 × days) modulo 360 degrees to eight decimal places.",
+      "tests": [
+        "test_lunar_affine_backward_wrap_and_units"
+      ]
+    },
+    "mean_noon_meridian_vectors": {
+      "pointer": "/wp04/geo_greenwich_mean_UT_hour_longitude_positive_east",
+      "kind": "arithmetic",
+      "check": "For UT1 hour h, wrap 180 − 15h to (−180, 180] degrees east. Omit the equation of time.",
+      "tests": [
+        "test_greenwich_phase_and_east_direction"
+      ]
+    },
+    "seven_heng_rational_vectors": {
+      "pointer": "/wp04/geo_qiheng_li_rational",
+      "kind": "traditional arithmetic",
+      "check": "For levels 1–7 compare exact numerator and denominator in li. Start at 238000 and add 119000/3 per level.",
+      "tests": [
+        "test_seven_heng_exact_and_step"
+      ]
+    },
+    "jie_axes": {
+      "pointer": "/wp05/jie_axes",
+      "kind": "rule table",
+      "check": "Compare ordered triples of longitude in degrees, jie name and month branch, starting at 315° (立春).",
+      "tests": [
+        "test_twelve_boundaries_exclude_zhongqi"
+      ]
+    },
+    "excluded_zhongqi_vectors": {
+      "pointer": "/wp05/zhongqi_negative_tests",
+      "kind": "rejection cases",
+      "check": "Exclude the angles for 春分 and 冬至 and reject these names as jie.",
+      "tests": [
+        "test_twelve_boundaries_exclude_zhongqi"
+      ]
+    },
+    "supplied_term_instants": {
+      "pointer": "/wp05/m01_jie",
+      "kind": "frozen external program output",
+      "pins": [
+        "M01"
+      ],
+      "check": "Supply 小寒, 立春 and 惊蛰 timestamps at UTC+08 directly. Exercise the boundary, invalid tables and unsupported profiles. The program version and timing error are unknown.",
+      "tests": [
+        "test_m01_frozen_programme_at_lichun_not_observational_precision",
+        "test_named_profiles_no_unwitnessed_fallback"
+      ]
+    },
+    "supplied_boundary_pillars": {
+      "pointer": "/wp05/m01_pillars",
+      "kind": "expected rule outputs",
+      "check": "Compare year, month, day and hour at −1, 0 and +1 seconds from /wp05/m01_jie/1 under UTC8_JIE_00_DAY_23_RAT_SAME_DAY. The day anchor is 2000-01-07 甲子.",
+      "tests": [
+        "test_m01_frozen_programme_at_lichun_not_observational_precision"
+      ]
+    },
+    "synthetic_cross_year_terms": {
+      "pointer": "/wp05/synthetic_cross_year_jie",
+      "kind": "synthetic input",
+      "check": "Use consecutive UTC+08 noon boundaries from November 1999 through May 2000 for selection and clock controls.",
+      "tests": [
+        "test_cross_year_and_qingming_synthetic_brackets",
+        "test_gregorian_and_clock_control"
+      ]
+    },
+    "synthetic_selection_vectors": {
+      "pointer": "/wp05/synthetic_select",
+      "kind": "synthetic expectation",
+      "check": "Select the interval [jie, next jie) in /wp05/synthetic_cross_year_jie. Compare term, branch and solar year. 小寒 retains the previous solar year.",
+      "tests": [
+        "test_cross_year_and_qingming_synthetic_brackets"
+      ]
+    },
+    "solar_clock_vectors": {
+      "pointer": "/wp05/solar_clock",
+      "kind": "clock arithmetic",
+      "check": "Shift the UTC+08 clock by 4 × (east longitude in degrees − 120) plus supplied equation-of-time minutes. Compare day offset and wall time without a UTC offset.",
+      "tests": [
+        "test_solar_shift_cross_year_and_leap_day"
+      ]
+    },
+    "edition_comparison_rows": {
+      "pointer": "/wp06/rows",
+      "kind": "two named transcriptions",
+      "pins": [
+        "L1",
+        "L2"
+      ],
+      "editions": {
+        "L1": "ZAO_MING_L4647",
+        "L2": "MING_LI_L65_183"
+      },
+      "check": "At absolute indices 0–59 check the stem-branch pair in both directions, each edition's literal name and the shared element. See /wp06/fields for column order and ming_li_line for the L2 locator.",
+      "tests": [
+        "test_sixty_rows_and_both_absolute_edition_names"
+      ]
+    },
+    "negative_vectors": {
+      "pointer": "/wp06/negatives",
+      "kind": "rejection cases",
+      "check": "Reject out-of-range or non-integer absolute indices, including booleans, for ganzhi and the ZAO_MING_L4647 lookup.",
+      "tests": [
+        "test_illegal_absolute_index_and_edition"
+      ]
+    },
+    "cyclic_shift_vectors": {
+      "pointer": "/wp06/cyclic_shifts",
+      "kind": "arithmetic",
+      "check": "Apply (valid absolute index + signed step) modulo 60 only for explicit cyclic advancement.",
+      "tests": [
+        "test_30_pairs_and_endpoints"
+      ]
+    }
+  },
   "caveats": [
     "Rows may overlap or be reused by tests. Do not add them as an independent sample count.",
-    "The named historical transcriptions are editions, not physical observations.",
-    "Historical suite outcome is documented in docs/validation.md; current checkout has not been executed for this documentation amendment."
+    "Upstream files are absent. Provenance strings are copied from the fixture. It gives no per-array assignment for T01 or T06.",
+    "The transcriptions preserve edition differences. Original leaves, full bibliographic details and transcription accuracy cannot be verified here.",
+    "See docs/validation.md for dated suite results and docs/reference-sources.md for verification steps."
   ]
 }

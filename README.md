@@ -3,9 +3,13 @@
 [![Public validation](https://github.com/LinGun-Research/Nps-simulated-world-engine/actions/workflows/public-validation.yml/badge.svg?branch=main)](https://github.com/LinGun-Research/Nps-simulated-world-engine/actions/workflows/public-validation.yml)
 [MIT](LICENSE) · Python 3.10+ · Standard library · [中文研究总览](docs/research-program.md#中文研究总览)
 
-**Which futures are still possible when one condition changes?** NPS studies conditional prediction and simulation. The public preview lets you run an ordered set of rules, see which evidence each step used and identify exactly where a path stopped.
+**Which futures are still possible when one condition changes?** NPS studies conditional prediction and simulation. The public preview lets you run an ordered set of rules, see which evidence label each step received and identify exactly where a path stopped.
 
-Use the [Python API or JSON command line](docs/rule-path-validator.md) to test a game quest, compare branches in a story or check a research workflow before passing a result downstream. Every evaluation returns a trace. The caller decides what to do with the candidate state.
+Use the [Python API or JSON command line](docs/rule-path-validator.md) to test a game quest, compare branches in a story or check a research workflow before passing a result downstream. Every valid path returns a trace, including paths that stop early. The caller decides what to do with the candidate state.
+
+**Current evidence.** Four public components have runnable engineering tests. The six-layer architecture is a research design. Performance on real-world forecasts remains unmeasured.
+
+[Capability map · 能力与证据](docs/evidence-map.md) · [Rule cases · 规则案例](docs/public-rule-cases.md) · [Calendar replay · 历算复核](docs/calendar-boundary.md) · [Research plan · 研究计划](docs/temporal-evaluation.md#3-first-planned-study)
 
 ## Try a four-step river crossing
 
@@ -39,6 +43,20 @@ The second command deliberately checks a refusal. It returns `comparison=MATCH` 
 
 [Input contract and integration example](docs/rule-path-validator.md) · [Regression tests](tests/) · [Contributing](CONTRIBUTING.md)
 
+## Reproduce two boundary cases
+
+| Experiment | What to look for | Inspect |
+| --- | --- | --- |
+| Change `provenance_present` from `true` to `false` on DEMO-05 | `CONFLICT` becomes `BLOCKED` even though the conflict is unchanged | [Ten synthetic cases](docs/public-rule-cases.md) · [Actual results](docs/replays/public-rules.json) |
+| Enter midnight as `24:00:00` | The clock rejects it. The next day's `00:00:00` works and agrees with UTC. | [Four clock checks](docs/calendar-boundary.md) · [Actual results](docs/replays/calendar-boundary.json) |
+
+```sh
+python3 -B -m examples.replay_rules
+python3 -B -m examples.calendar_boundary
+```
+
+Each command prints inputs, expected and observed values, match flags and file hashes. A mismatch returns a nonzero exit code.
+
 ## What you can reproduce
 
 | Public component | Question you can test | Inspect |
@@ -48,7 +66,7 @@ The second command deliberately checks a refusal. It returns `comparison=MATCH` 
 | [Information lifecycle](system/) | What happens to an observation after revision, revocation or replay? | [Synthetic cases](system/03_TEST_CASES/run_cases.py) |
 | [Calendrical arithmetic](calendrical/) | How do supplied solar terms and clock boundaries affect a calendar calculation? | [Reference vectors](calendrical/03_reference/d_calendar_vectors.json) |
 
-The components run independently. The calendar prototype includes Gregorian day numbers, legacy mean lunar longitude and edition-specific rules. Its timestamp profile covers 1900–2100 at UTC+08. Precision ephemerides and reconstruction across historical dynasties remain outside that profile.
+The [connection diagram](docs/evidence-map.md#what-connects-today) shows which programs share code. The four components run independently. The calendar prototype includes Gregorian day numbers, legacy mean lunar longitude and edition-specific rules. Its timestamp profile covers 1900–2100 at UTC+08. Precision ephemerides and reconstruction across historical dynasties remain outside that profile.
 
 ### Run the other public checks
 
@@ -60,13 +78,21 @@ python3 -IBS calendrical/04_tests/test_d_calendar_candidate_rev02.py
 python3 -IBSO calendrical/04_tests/test_d_calendar_candidate_rev02.py
 ```
 
-[Public CI](.github/workflows/public-validation.yml) runs on Python 3.10 and 3.12. [Validation history](docs/validation.md) records the earlier clock-boundary failure and the corrected revision. The [case catalog](docs/case-catalog.csv) lists 35 public cases across composition, lifecycle and calendar arithmetic. The [archived H003 regression](docs/rule-inference-validation.md) covered a **different** set of 35 rule behaviors. The public demo illustrates seven of those behaviors with synthetic inputs.
+[Public CI](.github/workflows/public-validation.yml) runs on Python 3.10 and 3.12. [Validation history](docs/validation.md) records the earlier clock-boundary failure and the corrected revision.
 
-[Reference inventory](docs/reference-inventory.json) · [Initial source identities](SOURCE_MANIFEST.json) · [Change history](CHANGELOG.md)
+### Which 35 cases?
+
+| Collection | What you can check |
+| --- | --- |
+| [35 public cases](docs/case-catalog.csv) | Run 9 composition, 12 lifecycle and 14 calendar checks. Normal and optimized modes use the same calendar cases. |
+| [35 archived H003 cases](docs/rule-inference-validation.md) | Inspect the historical summary and hashes. The original inputs and engine remain private. |
+| [10 public rule examples](examples/fixtures/public_rules.csv) | Replay the seven synthetic behaviors from the demo and three new controls. They leave both sets of 35 unchanged. |
+
+[Trace a reference](docs/reference-sources.md) · [Reference inventory](docs/reference-inventory.json) · [Initial source identities](SOURCE_MANIFEST.json) · [Change history](CHANGELOG.md)
 
 ## Where the research is going
 
-NPS explores how historical observations and traditional Chinese calendrical and cosmological rules can inform calculations about possible futures. In a constructed world, the author sets the rules. For a forecast about the observed world, we also need a time cutoff, independent outcomes and meaningful baselines. The [temporal evaluation design](docs/temporal-evaluation.md) describes how to test those forecasts. Passing the examples above establishes behavior on specified inputs. Empirical forecast accuracy remains open.
+NPS explores how historical observations and traditional Chinese calendrical and cosmological rules can inform calculations about possible futures. In a constructed world, the author sets the rules. For a forecast about the observed world, we also need a time cutoff, independent outcomes and meaningful baselines. The [first proposed study](docs/temporal-evaluation.md#3-first-planned-study) asks whether evening star visibility helps predict next-day cloud cover beyond seasonal and persistence baselines. Passing the examples above establishes behavior on specified inputs. Empirical forecast accuracy remains open.
 
 The [bilingual research program](docs/research-program.md) covers historical astronomy, weather, climate, natural disasters, changes in human and physical geography, strategy, games and fiction. The public preview uses synthetic or supplied reference inputs. The private archive, production authorization and persistent services are outside its scope.
 

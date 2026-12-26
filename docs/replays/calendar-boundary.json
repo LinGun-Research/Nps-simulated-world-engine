@@ -1,0 +1,68 @@
+{
+  "sha256": {
+    "calendrical/02_candidate/d_calendar_candidate_rev02.py": "a446cb59553d71aff5617b256ad053e3cb8594d9b1c1b5e8fb66ea88c0f9cb21",
+    "calendrical/03_reference/d_calendar_vectors.json": "bbab1974ea445bc5bf598ba8b87e41cf98c9d6c5c923d7fa411da52cf3158c74",
+    "examples/calendar_boundary.py": "3023c5f228502139ad113e1be4fb1875c7a65bf18e0f65963c973821c656cdcb"
+  },
+  "policy": "UTC8_JIE_00_DAY_23_RAT_SAME_DAY",
+  "jie": [
+    [
+      "小寒",
+      "2000-01-06T09:00:42+08:00"
+    ],
+    [
+      "立春",
+      "2000-02-04T20:40:24+08:00"
+    ],
+    [
+      "惊蛰",
+      "2000-03-05T14:42:40+08:00"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "CAL-BEFORE",
+      "input": "2000-02-04T23:59:59+08:00",
+      "expected": {
+        "day": "壬辰"
+      },
+      "actual": {
+        "day": "壬辰"
+      },
+      "match": true
+    },
+    {
+      "id": "CAL-24",
+      "input": "2000-02-04T24:00:00+08:00",
+      "expected": {
+        "ValueError": "expected ISO YYYY-MM-DDTHH:MM:SS with ordinary clock and explicit offset"
+      },
+      "actual": {
+        "ValueError": "expected ISO YYYY-MM-DDTHH:MM:SS with ordinary clock and explicit offset"
+      },
+      "match": true
+    },
+    {
+      "id": "CAL-NEXT",
+      "input": "2000-02-05T00:00:00+08:00",
+      "expected": {
+        "day": "癸巳"
+      },
+      "actual": {
+        "day": "癸巳"
+      },
+      "match": true
+    },
+    {
+      "id": "CAL-UTC",
+      "input": "2000-02-04T16:00:00+00:00",
+      "expected": {
+        "day": "癸巳"
+      },
+      "actual": {
+        "day": "癸巳"
+      },
+      "match": true
+    }
+  ]
+}
