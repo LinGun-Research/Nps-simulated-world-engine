@@ -1,6 +1,10 @@
 # Contributing to NPS
 
-The easiest contribution is a small public example where a rule behaves differently from what you expected. [Open an issue](https://github.com/LinGun-Research/Nps-simulated-world-engine/issues/new) with a synthetic reproduction. Remove personal data, credentials, private research material and sources you lack permission to share.
+The easiest contribution is a small public example where a rule behaves differently from what you expected. [Open an issue](https://github.com/LinGun-Research/Nps-simulated-world-engine/issues/new?template=reproducibility.yml) with a synthetic reproduction. Remove personal data, credentials, private research material and sources you lack permission to share.
+
+Submissions in English or Chinese are welcome. For a calendar report include the timestamp, UTC offset, day-boundary policy and the public reference case. For a rule report include the stopping step and comparison status.
+
+欢迎用中文提交。历算问题请附时间、时区、换日规则与公开样例。规则问题请指出首个差异步骤，区分比对通过和路径完成。请勿上传真实个人信息、凭据或非公开研究材料。
 
 ## Report a rule-path discrepancy
 
@@ -15,6 +19,8 @@ Start with [crossing.json](examples/fixtures/crossing.json) or a smaller input f
 If a comparison reports `step_visited=no`, inspect the earlier stop first. A matching regression fixture can describe a blocked path. Please include the outcome even when the command exits successfully.
 
 ## Review a change
+
+Use the [pull request checklist](.github/pull_request_template.md) for review.
 
 1. Describe the behavior before and after the change. State whether it affects the schema, evidence requirements, stopping order or only presentation.
 2. Include a minimal example and a counterexample. For a bug fix, show a regression test that distinguishes the two versions. Keep historical results and their original test counts intact.

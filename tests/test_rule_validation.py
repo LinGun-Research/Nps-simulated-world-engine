@@ -78,6 +78,19 @@ class PathTests(unittest.TestCase):
         return subprocess.run([sys.executable, "-B", str(ROOT / "rule_validation.py"), *map(str, args)],
                               capture_output=True, text=True, check=False, timeout=10)
 
+    def test_cli_no_expected_file(self):
+        proc = self.run_cli(FIX / "path.json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(json.loads(proc.stdout)["comparison"], "NOT_REQUESTED")
+
+    def test_cli_rejects_empty_expected_path(self):
+        proc = self.run_cli(FIX / "path.json", "--expected", "")
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        error = json.loads(proc.stdout)
+        self.assertEqual(error["outcome"], "INPUT_ERROR")
+        self.assertIn("--expected", error["error"])
+        self.assertIs(error["state_written"], False)
+
     def test_cli_positive_match_even_for_expected_block(self):
         proc = self.run_cli(FIX / "path.json", "--expected", FIX / "path.expected.json")
         self.assertEqual(proc.returncode, 0, proc.stderr)

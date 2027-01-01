@@ -1,0 +1,51 @@
+name: Rule or calendar discrepancy · 规则或历算差异
+description: Show the smallest public example where the result differs from your expectation.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Chinese is welcome. 欢迎用中文提交，请仅使用可公开的示例。
+        Use synthetic data or public fixtures. Remove personal data, credentials,
+        private research and any material you lack permission to redistribute.
+  - type: input
+    id: environment
+    attributes:
+      label: Versions · 运行环境
+      description: Include the NPS tag or commit, Python version and operating system.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Exact command from the repository root · 复现命令
+      placeholder: python3 -B -m examples.compare_conditions examples/fixtures/crossing.json ferry-clearance
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: Minimal input · 最小输入
+      description: |
+        Paste the smallest synthetic input or name a public fixture and your edits.
+        For rules, give the step ID and show the changed field before and after the edit.
+        For calendars, give the case ID or a timestamp with its UTC offset. Include the rollover policy.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and evidence · 预期与依据
+      description: What should happen? Cite the rule, test, reference vector or calculation.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual result and first difference · 实际结果与首处差异
+      description: |
+        Include the relevant trace or error and exit code. Report the result and comparison
+        separately. A `MATCH` can describe a `BLOCKED` path. For an early stop, list the
+        stopping step and skipped steps, especially if `step_visited=no`.
+        For calendars, include the observed value or error and the case's match flag.
+    validations:
+      required: true

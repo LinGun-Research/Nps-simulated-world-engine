@@ -1,7 +1,7 @@
 # NPS | Simulated-World Rules and Evidence Engine
 
 [![Public validation](https://github.com/LinGun-Research/Nps-simulated-world-engine/actions/workflows/public-validation.yml/badge.svg?branch=main)](https://github.com/LinGun-Research/Nps-simulated-world-engine/actions/workflows/public-validation.yml)
-[MIT](LICENSE) · Python 3.10+ · Standard library · [中文研究总览](docs/research-program.md#中文研究总览)
+[MIT](LICENSE) · Python 3.10+ · Standard library · [中文实操](docs/exhibit-label.md) · [Roadmap · 路线图](docs/roadmap.md) · [中文研究总览](docs/research-program.md#中文研究总览)
 
 **Which futures are still possible when one condition changes?** NPS studies conditional prediction and simulation. The public preview lets you run an ordered set of rules, see which evidence label each step received and identify exactly where a path stopped.
 
@@ -42,6 +42,18 @@ python3 -B -m unittest discover -s tests -v
 The second command deliberately checks a refusal. It returns `comparison=MATCH` and `evaluation.outcome=BLOCKED`. A CI job can pass because the evaluator stopped exactly where expected. A downstream caller should check the outcome and final candidate separately. Evidence references are labels supplied by the caller. The evaluator never writes world state.
 
 [Input contract and integration example](docs/rule-path-validator.md) · [Regression tests](tests/) · [Contributing](CONTRIBUTING.md)
+
+## When two completed paths mean different things
+
+A museum wants to preview a label. The catalog and image credit must each have their own confirmation. Try the [five synthetic cases · 展签五例](docs/exhibit-label.md).
+
+```sh
+python3 -B -m examples.exhibit_label
+```
+
+The first three cases all finish with `COMPLETE` and `SUPPORTED`. Only the first shows the preview. The other two carry support from one step without confirming both. Look at `unconfirmed_steps` to find out which step is missing support.
+
+同样的终态可能来自不同步骤。展签示例检查藏品登记和图片署名各自是否得到确认，区分未确认与未执行。
 
 ## Reproduce two boundary cases
 
