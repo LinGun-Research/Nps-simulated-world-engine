@@ -13,3 +13,9 @@ The later owner-approved limited disclosure includes the rule-validation report 
 ## 2026-12-26 public evidence update
 
 The rule replay uses the existing public demonstration and three synthetic controls. The calendar replay uses the released REV02 program and reference file. Both reports contain public inputs, outputs and file digests. The [evidence map](docs/evidence-map.md) separates these examples from historical records and future studies. This update publishes no private case IDs, domain bindings, new observations or original archival files.
+
+## v0.2.0 · 2027-01-01
+
+The [exhibit label example](docs/exhibit-label.md) uses a newly written synthetic catalog entry and image credit. It exercises the public path evaluator and a local display decision. The CLI change rejects an empty expected-file path. The remaining changes cover tests, contribution templates, bilingual guidance and release documentation.
+
+This release adds no dependency, private dataset, proprietary implementation or actual business receipt. The original source manifest still describes the initial preview. [Validation history](docs/validation.md) records the new checks.

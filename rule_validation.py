@@ -102,7 +102,9 @@ def main():
     try:
         result = evaluate_path(read_json(args.input))
         output = {"evaluation": result, "comparison": "NOT_REQUESTED"}
-        if args.expected:
+        if args.expected is not None:
+            if args.expected == "":
+                raise ValueError("--expected requires a non-empty file path")
             output["comparison"] = ("MATCH" if compare_expected(result, read_json(args.expected))
                                     else "MISMATCH")
     except (OSError, ValueError, UnicodeError, RecursionError) as exc:

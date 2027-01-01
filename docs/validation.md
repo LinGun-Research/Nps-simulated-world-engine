@@ -4,6 +4,16 @@
 
 [Commands in the README](../README.md#try-a-four-step-river-crossing) · [Workflow definition](../.github/workflows/public-validation.yml) · [Live results by commit](https://github.com/LinGun-Research/Nps-simulated-world-engine/actions/workflows/public-validation.yml)
 
+### 2027-01-01 · v0.2.0 local validation
+
+Local checks on macOS used Python 3.12.14 and 3.14.7. The same 39 tests under [tests/](../tests/) passed on both versions. This includes the preceding 31 tests, two CLI regression checks and six [exhibit checks](../tests/test_exhibit_label.py). The five scenarios in the exhibit example overlap with those six tests.
+
+- On the parent [9712099c](https://github.com/LinGun-Research/Nps-simulated-world-engine/commit/9712099c940b7f5c33ce860fc77a787e9e64ab42), the new empty-path check reproduced the problem. A valid input with `--expected ""` returned 0 and `NOT_REQUESTED`. The corrected CLI returns 2 and `INPUT_ERROR`. Omitting the option still returns 0 for a valid input.
+- In the [exhibit tutorial](exhibit-label.md), three scenarios reach the same final state. Only one has both required triggers. Both Python versions produced identical example output.
+- Each version also passed the public demo (7), composition (9), information lifecycle (12) and calendar (14 in each mode). The rule and calendar replays matched their stored JSON byte for byte.
+
+The example is an in-memory display decision using synthetic labels. No exhibit was published. These checks leave the historical case totals unchanged.
+
 ### 2026-12-26 · Public case replay and source checks
 
 Local runs on macOS used Python 3.12.14 and 3.14.7 in a clean copy of the public files. Both versions reproduced the saved rule and calendar JSON byte for byte. The [workflow](../.github/workflows/public-validation.yml) also discovers the new tests under `tests/`. Use the Actions link above to check hosted results for the specific commit.

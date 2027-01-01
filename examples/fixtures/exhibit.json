@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "initial_state": "BASELINE",
+  "steps": [
+    {
+      "id": "record-item",
+      "evidence_ref": "synthetic:catalog-17",
+      "relation": "PRESENT",
+      "source": "PRESENT",
+      "condition": "APPROVED",
+      "information": "SUFFICIENT"
+    },
+    {
+      "id": "verify-credit",
+      "evidence_ref": "synthetic:credit-17",
+      "relation": "PRESENT",
+      "source": "PRESENT",
+      "condition": "APPROVED",
+      "information": "SUFFICIENT"
+    }
+  ]
+}

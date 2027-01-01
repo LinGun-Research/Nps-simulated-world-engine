@@ -4,6 +4,8 @@
 
 [See the evidence for each capability](evidence-map.md) · [Replay ten rule decisions](public-rule-cases.md) · [Check midnight by hand](calendar-boundary.md)
 
+[Public milestones and open questions](roadmap.md) · [Follow a decision from trace to display](exhibit-label.md)
+
 ## 1. Research purpose
 
 NPS is an independent research project centered on observation, regularity and computational inference. It investigates how historical observations, traditional Chinese calendrical and cosmological rules, and explicit relationships can be translated into auditable computation, then used to analyze possible developments and risks.
@@ -63,6 +65,8 @@ Current evidence is bounded to the released components and their respective fixt
 # 中文研究总览
 
 [能力与证据对照](evidence-map.md) · [复核十项规则判定](public-rule-cases.md) · [手算零点换日](calendar-boundary.md) · [追溯历算参考数据](reference-sources.md)
+
+[公开路线图与待验证方向](roadmap.md) · [从逐步记录到展签判断](exhibit-label.md)
 
 ### 先复现一次条件推演
 

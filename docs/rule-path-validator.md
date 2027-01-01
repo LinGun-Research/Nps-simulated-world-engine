@@ -74,6 +74,8 @@ assert actual["state_written"] is False
 
 For the original validator CLI, exit code 0 indicates an evaluation was produced (and if requested, comparison matched), 1 indicates an expectation mismatch, and 2 indicates invalid input. Inspect `evaluation.outcome` before any downstream use. A successful comparison can describe a refusal or conflict, not an executable decision.
 
+Omit `--expected` to skip comparison. An explicitly empty path (`--expected ""`) is an input error with exit code 2. This protects scripts that pass an empty environment variable by mistake.
+
 ## Verification and limitation
 
 The same minimal underlying evaluator is used by the previously published seven-behavior demo. The path interface adds ordered evaluation, schema checks, a candidate trace and separate expectation comparison. Its public tests cover successful progression, preservation, refusal, conflict ordering, malformed data, mismatch, deterministic output and input immutability. See [validation history](validation.md) and [Actions](https://github.com/LinGun-Research/Nps-simulated-world-engine/actions). There are no dependencies, network calls, official rule-source lookups, storage writes, or production bindings in this evaluator. Forecasting accuracy and comparison with actual future outcomes must be evaluated separately for each observational domain.

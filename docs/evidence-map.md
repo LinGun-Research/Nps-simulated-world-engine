@@ -6,7 +6,7 @@ Start with a question. The links lead to runnable code, expected results and the
 
 | Claim and scope | Evidence available | Inspect or reproduce | What remains open |
 | --- | --- | --- | --- |
-| Rule decisions and paths · 规则推演 | L3 · tested | [10 synthetic comparisons](public-rule-cases.md), [ferry scenario](../README.md#try-a-four-step-river-crossing), [trace contract](rule-path-validator.md) | Source authenticity, real state changes |
+| Rule decisions and paths · 规则推演 | L3 · tested | [10 synthetic comparisons](public-rule-cases.md), [ferry scenario](../README.md#try-a-four-step-river-crossing), [exhibit preview](exhibit-label.md), [trace contract](rule-path-validator.md) | Source authenticity, real state changes |
 | Composition · 组合计算 | L3 · tested | [9 checks](../engine/test_engine.py) for a versioned synthetic input and a consumer in the same process | External receipt and effects |
 | Information lifecycle · 信息生命周期 | L3 · tested | [12 cases](../system/03_TEST_CASES/run_cases.py) with [synthetic records](../system/01_SYNTHETIC_DATA/SYNTHETIC_DATA.json) | Persistent storage and live authorization |
 | Calendar arithmetic · 历算 | L3 · tested | [14 tests](../calendrical/04_tests/test_d_calendar_candidate_rev02.py), [midnight replay](calendar-boundary.md), [13 reference groups](reference-sources.md) | Original leaves, physical accuracy and historical reconstruction |
@@ -41,6 +41,7 @@ Arrows show calls within the published examples. Composition, lifecycle and cale
 ```mermaid
 flowchart TD
     C[Scenario comparison] --> P[JSON path validator]
+    L[Exhibit label preview] --> P
     P --> R[Single-step evaluator]
     T[CSV replay] --> R
     E[Composition prototype]
